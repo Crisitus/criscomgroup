@@ -45,6 +45,8 @@ const nextConfig = {
       { source: '/uploads/:path*', destination: `${backendUrl}/uploads/:path*` },
       { source: '/erp', destination: `${erpUrl}/erp/` },
       { source: '/erp/:path*', destination: `${erpUrl}/erp/:path*` },
+      // Carta de presentación de UNDER, alojada aquí de forma temporal.
+      { source: '/under', destination: '/under/index.html' },
     ]
   },
 }
