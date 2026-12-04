@@ -1,0 +1,27 @@
+# Apartado UNDER (carta de presentación)
+
+Publica la carta de UNDER en `https://criscomgroup.com.pe/under` como un
+**servicio aparte**. No toca la tienda, el ERP ni el backend de Criscom.
+
+- `html/index.html`: la carta. Para actualizarla, se reemplaza este archivo; no hace falta reconstruir nada.
+- `docker-compose.yml`: contenedor `under-carta` (nginx estático) en la red `shared-gateway`.
+- En el gateway (`deploy/nginx/criscomgroup.gateway.conf`) hay un bloque `/under` que apunta a este contenedor.
+  Si el contenedor no está levantado, el gateway sigue funcionando y `/under` devuelve 502.
+
+## Publicar (en el servidor)
+
+```bash
+cd /root/criscom-current          # o donde esté el repo
+git pull origin main
+docker compose -f apartados/under/docker-compose.yml up -d
+# copiar el bloque /under del gateway al archivo que usa el gateway compartido, luego:
+docker exec toroloco-gateway nginx -t && docker exec toroloco-gateway nginx -s reload
+curl -I https://criscomgroup.com.pe/under/
+```
+
+## Quitar
+
+```bash
+docker compose -f apartados/under/docker-compose.yml down
+```
+Borrar el bloque `/under` del gateway y recargar nginx.
