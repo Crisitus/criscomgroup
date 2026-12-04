@@ -1,0 +1,266 @@
+<title>Cartas UNDER</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, direct letter from the founder, same night world as the UNDER landing
+   IDEA a letter written under the Arequipa night sky; each reader picks their own envelope (tab)
+   PICTURE the landing's night scene: Misti silhouette, rising U-moon, star field, as a band over the letter
+   COLOUR fixed night: ground #07060C, ink lavanda #EFEAFF, morado leads, magenta accent, celeste support
+   TYPE Unbounded (titles, figures) + Manrope (text) + Instrument Serif italic only for the lema
+   LAYOUT laptop: scene band with greeting and role picker; letter left, price panel right; CTA band; phone: stacked */
+:root{color-scheme:dark;--bg:#07060c;--bg2:#110d1e;--ink:#efeaff;--mute:#a39cc0;--line:#2a2340;--pur:#7b2ff7;--mag:#ff2e93;--cel:#4fd1ff;--soft:#cfc7ea}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+p{margin:0}
+.in{max-width:1180px;margin-inline:auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:700}
+h3{font-size:18px;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav .in{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+nav .logo{height:24px;width:auto;display:block;flex:none}
+.tabs{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tab{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #3b2f63;background:transparent;color:var(--mute);font:700 14px Manrope,sans-serif;cursor:pointer}
+.tab:hover{color:var(--ink);border-color:var(--cel)}
+.tab[aria-selected=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.tab:focus-visible{outline:2px solid var(--cel);outline-offset:2px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#0b0820,#1a0d3a 55%,#2b0d3f)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;min-height:min(60svh,500px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:48px 36px}
+.lema{font:italic 400 clamp(22px,2.6vw,30px)/1.1 "Instrument Serif",serif;color:var(--cel);margin-bottom:12px}
+.hero h1{font-size:clamp(32px,5vw,60px);font-weight:800;max-width:14ch}
+.hero .sub{margin-top:14px;font-size:18px;color:#d9d1f5;max-width:50ch}
+.para{margin-top:22px;font:600 14px Manrope,sans-serif;color:var(--mute)}
+.para b{display:block;font:700 clamp(22px,2.6vw,30px) Unbounded,sans-serif;color:var(--ink);margin-top:4px}
+.letter{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.txt{display:grid;gap:18px;max-width:64ch}
+.txt .hola{font:700 20px Unbounded,sans-serif}
+.txt p{color:var(--soft)}
+.txt p b{color:var(--ink)}
+.gains{display:grid;gap:16px;margin:6px 0 0;padding:0;list-style:none}
+.gains li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;color:var(--soft)}
+.gains li b{color:var(--ink)}
+.gains svg{width:28px;height:28px;margin-top:1px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;color:var(--soft)}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px Unbounded,sans-serif;background:#24164a;color:var(--cel)}
+.idx{display:flex;flex-wrap:wrap;gap:8px}
+.idx button{background:transparent;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid #3b2f63;font:600 14px Manrope,sans-serif;text-decoration:none;color:var(--ink)}
+.idx button:hover{border-color:var(--cel)}
+.st{font-size:22px;margin-top:18px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:80px}
+.sec{font:700 14px Manrope,sans-serif;color:var(--cel);margin-top:10px}
+aside{position:sticky;top:84px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px)}
+aside h3{font-size:20px}
+aside .lead{color:var(--mute);margin-top:6px;font-size:15px}
+.fees{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
+.fee{background:var(--bg);padding:16px 18px}
+.fee b{display:block;font:800 clamp(24px,2.6vw,32px)/1.15 Unbounded,sans-serif;white-space:nowrap}
+.fee span{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:4px}
+.fee.free b{color:var(--cel)}
+.fee b small{display:block;font:700 13px Manrope,sans-serif;color:var(--cel);margin-top:2px}
+.fees.one{grid-template-columns:minmax(0,1fr)}
+.fees.one .fee{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:18px}
+.fees.one .fee b{min-width:4.2em}
+.fees.one .fee span{margin-top:0}
+.fee.hot b{color:var(--mag)}
+.notes{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+.notes li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px}
+.notes li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cel);margin-top:8px}
+.notes b{color:var(--ink)}
+.fp{margin-top:22px;border:1px solid #3b2f63;border-radius:16px;padding:18px;background:#160f2c}
+.fpt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font:700 16px Unbounded,sans-serif}
+.fpt b{font-size:28px;color:var(--cel)}
+.fp .notes{margin-top:12px}
+.up{font:italic 400 26px/1.15 "Instrument Serif",serif;color:var(--cel)}
+.gt{font:700 16px Unbounded,sans-serif;margin-top:18px}
+.grp{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.grp .gt{margin-top:0}
+.grp .notes{margin-top:10px}
+.comm{margin-top:16px;padding-top:14px;border-top:1px solid #3b2f63;font-size:15px;color:var(--soft);font-style:italic}
+.cta{background:linear-gradient(120deg,#3a128a,#7b2ff7 50%,#ff2e93)}
+.cta .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.cta h2{max-width:20ch}
+.cta .ask{margin-top:12px;color:#f3edff;max-width:52ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn.wh{background:#fff;color:#2a0d5e}
+.btn.gh{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.sig{background:rgba(7,6,12,.55);border-radius:20px;padding:22px 24px}
+.sig .name{font:italic 400 40px/1 "Instrument Serif",serif;color:#fff}
+.sig .role{font-weight:700;margin-top:6px}
+.sig p{color:#e8e0ff;font-size:15px;overflow-wrap:anywhere}
+.sig .lm{margin-top:12px;font:italic 400 20px "Instrument Serif",serif;color:var(--cel)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:860px){.letter{grid-template-columns:minmax(0,1fr)}aside{position:static}.cta .in{grid-template-columns:minmax(0,1fr)}.tabs{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:no-preference){.tw{animation:tw 3.2s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}#letter{animation:fade .35s ease}@keyframes fade{from{opacity:.2;transform:translateY(6px)}}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gU" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd1ff"/><stop offset=".5" stop-color="#7b2ff7"/><stop offset="1" stop-color="#ff2e93"/></linearGradient>
+<mask id="m1" maskUnits="userSpaceOnUse" x="446.5" y="0" width="30" height="30"><rect x="446.5" y="0" width="30" height="30" fill="#fff"/><circle cx="468.25" cy="9.75" r="11.25" fill="#000"/></mask>
+<g id="logo"><g transform="translate(0 27)"><path d="M0 0H17V36A23 16 0 0 0 63 36V0H80V38A40 38 0 0 1 0 38Z" fill="url(#gU)"/><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" transform="translate(40 22)" fill="#ff2e93"/></g><path d="M166 83.4 159.3 84.8V25H181.9V100H152.7L112.4 40.2L119 38.8V100H96.5V25H126.6ZM231.4 25Q244.9 25 255.05 29.650Q265.2 34.3 270.85 42.7Q276.5 51.1 276.5 62.5Q276.5 73.8 270.85 82.25Q265.2 90.7 255.05 95.35Q244.9 100 231.4 100H192.8V25ZM215.9 89.9 205.2 79.3H233.2Q239.3 79.3 243.75 77.25Q248.2 75.2 250.6 71.4Q253 67.6 253 62.5Q253 57.3 250.6 53.55Q248.2 49.8 243.75 47.75Q239.3 45.7 233.2 45.7H205.2L215.9 35.1ZM349.9 54.3V70.7H294.2V54.3ZM310.1 62.5 305.4 91.5 296.3 81.4H353.4V100H282.3L287.9 62.5L282.3 25H352.9V43.6H296.3L305.4 33.5ZM378.8 57.4H405Q409.4 57.4 411.85 55.4Q414.3 53.4 414.3 49.6Q414.3 45.8 411.85 43.8Q409.4 41.8 405 41.8H375.5L386 31V100H362.7V25H408.5Q417.2 25 423.8 28.1Q430.4 31.2 434.1 36.7Q437.8 42.2 437.8 49.6Q437.8 56.8 434.1 62.35Q430.4 67.9 423.8 70.95Q417.2 74 408.5 74H378.8ZM388.8 64.9H414.7L440.5 100H413.8Z" fill="#efeaff"/><circle cx="461.5" cy="15" r="13.5" fill="#4fd1ff" mask="url(#m1)"/></g>
+<path id="st" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z"/>
+</defs></svg>
+
+<nav><div class="in">
+  <a href="#organizador" aria-label="UNDER"><svg class="logo" viewBox="-4 -4 486 112" role="img" aria-label="UNDER"><use href="#logo"/></svg></a>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Elige tu carta"></div>
+</div></nav>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="mt1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1f6e"/><stop offset="1" stop-color="#160b2c"/></linearGradient>
+      <linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22124a"/><stop offset="1" stop-color="#0b0718"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff2e93" stop-opacity=".45"/><stop offset="1" stop-color="#ff2e93" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="stars"></g>
+    <circle cx="1080" cy="200" r="230" fill="url(#glow)"/>
+    <g transform="translate(990 80) scale(2.2)"><path d="M0 0H17V36A23 16 0 0 0 63 36V0H80V38A40 38 0 0 1 0 38Z" fill="url(#gU)"/><use href="#st" transform="translate(40 22)" fill="#ff2e93"/></g>
+    <g transform="translate(1440 -120) scale(-1 1)">
+      <path d="M520 720 L760 470 Q780 452 800 462 L858 420 Q880 404 902 420 L1010 520 L1180 600 L1440 640 V720Z" fill="url(#mt2)" opacity=".8"/>
+      <path d="M0 720 V610 L180 560 L330 470 Q352 455 372 468 L420 440 Q440 430 458 442 L640 560 L820 640 L1000 700 V720Z" fill="url(#mt1)"/>
+      <path d="M330 470 Q352 455 372 468 L420 440 Q440 430 458 442 L500 470 L470 476 L440 462 L410 486 L380 478 L352 494Z" fill="#efeaff" opacity=".85"/>
+    </g>
+    <path d="M0 600 V560 L60 556 L70 530 L90 530 L96 548 L160 544 L170 520 L178 520 L184 542 L260 548 L268 510 L276 510 L284 480 L292 510 L300 510 L306 548 L420 556 L430 536 L470 536 L476 554 L620 562 L640 544 L700 544 L706 564 L880 570 L900 550 L960 550 L968 572 L1100 574 L1120 542 L1150 542 L1160 574 L1300 578 L1318 556 L1360 556 L1366 580 L1440 582 V600Z" fill="#07060c"/>
+    <g fill="#ffcf5c" opacity=".7"><rect x="75" y="538" width="4" height="5"/><rect x="438" y="544" width="4" height="5"/><rect x="660" y="552" width="4" height="5"/><rect x="1130" y="552" width="4" height="5"/><rect x="1330" y="564" width="4" height="5"/></g>
+  </svg>
+  <div class="band"><div class="in">
+    <p class="lema">Donde nacen las estrellas</p>
+    <h1>Hola. Somos UNDER.</h1>
+    <p class="sub">Nacimos abajo, en la escena de Arequipa. Existimos para ayudarlos a brillar a ustedes: organizadores, artistas, locales y todos los que hacen la noche. Si ustedes ganan, ganamos todos.</p>
+    <p class="para" id="para"></p>
+  </div></div>
+</header>
+
+<main id="letter">
+  <section class="band"><div class="in letter">
+    <div class="txt" id="txt"></div>
+    <aside id="aside" style="scroll-margin-top:80px" aria-label="Cómo se cobra"></aside>
+  </div></section>
+  <section class="band cta"><div class="in">
+    <div>
+      <h2 id="ctaH"></h2>
+      <p class="ask" id="ctaP"></p>
+      <div class="acts">
+        <a class="btn wh" id="wa" href="https://wa.me/51904589554">Escríbeme por WhatsApp</a>
+        <a class="btn gh" href="mailto:ventas@criscomgroup.com.pe">ventas@criscomgroup.com.pe</a>
+      </div>
+    </div>
+    <div class="sig">
+      <p class="name">Crisitus</p>
+      <p class="role">Fundador de UNDER</p>
+      <p>WhatsApp +51 904 589 554</p>
+      <p>ventas@criscomgroup.com.pe</p>
+      <p>Arequipa, Perú</p>
+      <p class="lm">Donde nacen las estrellas.</p>
+    </div>
+  </div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <svg viewBox="-4 -4 486 112" style="height:22px;width:auto" role="img" aria-label="UNDER"><use href="#logo"/></svg>
+  <p>Empezamos en Arequipa. Pronto en todo el Perú. Precios en soles, vigentes a diciembre de 2026.</p>
+</div></footer>
+
+<script>
+{
+const C=[
+{id:"organizador",tab:"Organizadores",para:"Organizadores y promotores",
+ hook:"Sabemos lo que cuesta sacar adelante un evento en Arequipa: entradas en hojas de cálculo, colados en la puerta, una caja que no cuadra y, al final, ningún dato para el siguiente. UNDER existe para que tu energía vaya al evento y no al desorden.",
+ que:"<b>UNDER</b> es tu evento completo en el celular: vendes con QR, cobras con tarjeta, controlas la puerta, tu equipo te reporta en vivo y al cierre tienes la cuenta exacta. <b>Datos claros, cuentas claras, eventos claros.</b>",
+ secs:[
+ {t:"Antes: arma tu evento con toda la escena",items:[["Evento listo en minutos.","Con lo básico (datos, entradas y local) publicas en unos 3 minutos. Lo demás lo completas cuando quieras."],["Locales.","Ves las fechas libres de los locales con su aforo y equipamiento, postulas o te invitan. Acuerdan por escrito quién cobra entradas, barra y stands, y cada uno ve sus cuentas."],["Artistas.","Armas tu set list con artistas registrados o creas su ficha solo con el nombre. Cada uno recibe su invitación, su QR, su horario y su link."],["Proveedores en los que puedes confiar.","Eliges sonido, luces, seguridad, bartenders, catering, fotografía y más por precio y reseñas, separas la fecha pagando la reserva en UNDER y el resto lo conversas directo por WhatsApp. El saldo se lo pagas a él."],["Marcas.","Te mostramos marcas que auspician o ponen stands según tu público. El auspicio lo acuerdas directo con ellas, y los reportes de asistencia real hacen más fácil que repitan."],["Otros organizadores.","Si dos eventos caen el mismo día con el mismo público, UNDER les avisa a ambos y les sugiere colaborar o hacer un evento juntos. Nadie queda bloqueado."]]},
+ {t:"Vende más",items:[["Pago con tarjeta.","Tu público paga con débito o crédito, procesado por Culqi. Nadie se queda fuera por no tener efectivo."],["Promotores y afiliados con su propio link.","Cada uno tiene su link y su QR, con el límite de personas que tú le pongas. Cada entrada queda ligada a quien la trajo, así sabes quién te llena el evento."],["Vendedores con comisión.","Embajadores que venden tus entradas, con el registro de quién vendió cada una."],["Cortesías y cupos.","Mandas cortesías por link y le das a cada artista o staff un cupo para sus invitados. Ves cuántas usó y apruebas pedidos extra con un toque."],["Beneficios que tú eliges.","Decides qué recibe quien paga con UNDER: un trago de cortesía, 10% en barra o lo que quieras."],["Reventa oficial.","Si alguien no puede ir, revende su entrada dentro de UNDER con un tope de precio y sale un QR nuevo con el nombre del comprador. Adiós a la reventa trucha."],["Puntos UNDER.","Tu público gana puntos por ir y por responder la encuesta, y los canjea por cortesías en los eventos que participan. Tú decides si el tuyo participa."],["Una red si la preventa no despega.","Pones una meta, por ejemplo 150 entradas, y una fecha límite. Si no llegas, postergas una vez o cancelas: el público recupera el 100% en máximo 15 días hábiles y tú solo asumes la comisión de la pasarela y S/ 20."]]},
+ {t:"El día del evento",items:[["Puerta sin fugas.","Cada QR entra una sola vez y lleva el nombre de quien compró. Se acabaron la falsificación y los colados."],["Tu equipo te reporta a ti.","Staff, artistas y colaboradores con su QR, rol, horario y zona, y un manager con los permisos que tú decidas. Desde tu panel ves en vivo cada puerta y cada caja."],["La noche no se cae.","La puerta y la barra funcionan sin internet. En barra se paga con el QR UNDER (tarjeta o saldo recargado por Yape) o en efectivo, aunque se vaya la señal o el banco entre en mantenimiento a las 12."],["Adiós a los Yapes que nunca llegaron.","Cada venta queda guardada y encadenada a la anterior con una huella digital. Nadie puede borrarla ni cambiarla, y las capturas falsas dejan de servir."]],
+  steps:{t:"Pagar con tarjeta, como en Airbnb",items:["Tu público guarda su tarjeta una sola vez en la app. La protege Culqi y UNDER no ve el número.","Al entrar, el banco le separa un monto como garantía, por ejemplo S/ 20. No es un cobro.","En la barra, tu cajero escanea su QR y anota lo que pide. Funciona aunque no haya internet.","Al cierre se le cobra todo junto, se le libera lo que sobró y tú ves en tu caja lo vendido en cada barra.","Si el banco estaba caído, cobramos apenas vuelva. Si en una semana no se puede cobrar, esa cuenta se bloquea hasta que pague. Y a ti te depositamos cuando el dinero ya llegó a UNDER: nunca te pagamos con plata que no existe."]}},
+ {t:"Después: cuentas claras",items:[["Cobras sin perseguir a nadie.","Te depositamos en tu cuenta de banco unos días después del evento, cuando el dinero ya llegó a UNDER, con la tarifa y la comisión ya descontadas y el detalle de cada sol."],["Datos para crecer.","Cuánta gente vino, a qué hora y por qué artista o promotor. Con eso vendes mejor el siguiente."],["Reseñas que valen.","Calificas a tus proveedores y ellos suben o bajan en el ranking, así la próxima vez sabes a quién contratar."]]}
+ ],
+ gains:[],
+ fees:[["30 gratis","las primeras entradas canjeadas de cada evento","free"],["S/ 1","cortesías y entradas de menos de S/ 50","","por entrada"],["S/ 2.50","entradas de S/ 50 a S/ 99.99","","por entrada"],["S/ 5","entradas de S/ 100 a más","","por entrada"]],
+ lead:"Crear tu cuenta y tu evento no cuesta nada. Solo pagas por cada entrada que se canjea en la puerta, y las 30 primeras de cada evento son gratis. Si alguien compró y no llegó, esa entrada no se cobra.",
+ paidT:"Eventos con entrada pagada",
+ notes:[],
+ groups:[{t:"Tu equipo",items:["20 QR de equipo gratis por evento (staff, artistas y colaboradores); desde el 21, S/ 5 cada uno.","Las cortesías e invitados sí cuentan: S/ 1 por entrada canjeada."]},{t:"Cómo recibes tu dinero",items:["Lo que vendes con tarjeta te lo depositamos unos días después del evento, cuando el dinero ya llegó a UNDER.","Antes descontamos la tarifa y la comisión de Culqi. Si validas entradas propias con DNI, la tarifa se cobra a tu tarjeta al cierre."]},{t:"Planes y descuentos",items:["¿Varios eventos? Plan mensual <b>S/ 200</b> (cubre S/ 300 en tarifas) o anual <b>S/ 2000</b> (cubre S/ 3600). Lo que pase de eso tiene 20% de descuento.","<b>¿Ya pagaste más de S/ 3000 en tarifas a UNDER o tienes muy buenas calificaciones? Conviértete en embajador UNDER.</b> Tus tarifas bajan 20% y, a cambio, nos pones en tus auspicios. No se suma al descuento del plan: se aplica el mayor."]}],
+ free:["Hasta <b>200 personas</b> (sin contar a tu equipo), solo por usar los QR <b>no pagas nada</b>.","Desde 201 personas, <b>S/ 50 fijos</b> por todo el evento, entren 201 o 2000.","Si además tu barra o un stand tuyo registra ventas en UNDER, con QR o en efectivo, al cierre se suma el <b>5% de esas ventas</b>. Los stands de marcas auspiciadoras no pagan ese 5%.","Ejemplo: 400 asistentes y S/ 3000 de barra registrados en UNDER. Pagas S/ 50 + S/ 150 = S/ 200, y nada por las 400 entradas."],
+ comm:"Sabemos que cualquiera podría marcar su evento como gratis para no pagar. Confiamos en que no lo harás: UNDER es un proyecto por y para la comunidad, y lo poco que cobramos mantiene la plataforma y la escena creciendo.",
+ ctaH:"Hagamos brillar tu próximo evento",ctaP:"Escríbeme y te acompaño a crearlo en 10 minutos. Las primeras 30 entradas corren por nuestra cuenta.",wa:"Hola, soy organizador y quiero crear mi evento en UNDER"},
+{id:"local",tab:"Locales",para:"Locales y discotecas",
+ hook:"¿Tu local tiene noches que quieres llenar por completo? En Arequipa hay promotores buscando el lugar perfecto para su próxima fecha. UNDER los junta, para que cada noche tuya se llene y tu local sea el lugar del que todos hablan.",
+ que:"<b>UNDER</b> es la plataforma de eventos de la escena: publicas tus fechas libres, recibes propuestas de organizadores y cierran el trato por escrito, con las cuentas de cada uno separadas. <b>Datos claros, cuentas claras, eventos claros.</b>",
+ gains:[["Fechas libres a la vista.","Los organizadores las ven y te escriben con su propuesta."],["Trato claro desde el inicio.","Quién cobra las entradas, la barra y los stands queda escrito en UNDER antes del evento."],["Tu barra, tus cuentas.","Tus ventas se ven en tu propio panel, separadas de las del organizador."],["Tu barra no se cae.","Cobras con el QR UNDER (tarjeta o saldo) o en efectivo, aunque se vaya el internet o el banco entre en mantenimiento a las 12. Cada venta queda protegida: adiós a los Yapes que no llegaron y a las capturas falsas."],["Aforo real.","Con la puerta en QR sabes cuánta gente entró y a qué hora fue el pico."],["Historial que atrae.","Cada buen evento queda en tu perfil y trae a los mejores promotores."]],
+ fees:[["S/ 0","registrar tu local y publicar fechas","free"],["S/ 0","si tu barra vende hasta S/ 4000 en el evento","free"],["S/ 200","solo si tu barra vende más de S/ 4000 con UNDER","hot"]],
+ lead:"Solo pagas cuando tu barra tuvo una gran noche. Si no, nada.",
+ notes:["Recibir propuestas de organizadores no tiene costo.","Cada cuenta paga solo por lo que cobra: lo de tu barra lo pagas tú y lo del organizador, él.","Si tú vendes las entradas, pagas por cada entrada canjeada: S/ 1 por entrada de menos de S/ 50 o cortesía, S/ 2.50 por entrada de S/ 50 a S/ 99.99 y S/ 5 por entrada de S/ 100 a más. Las primeras 30 de cada evento son gratis."],
+ vis:"<b>Existimos para ayudar a brillar a la escena, y tu local es su escenario.</b> UNDER nace abajo, en la escena chica, para que organizadores, artistas y proveedores lleguen lejos, y todos necesitan un lugar donde pasar la noche. Cuando un evento sale bien, tu local se llena, la barra vende, la gente vuelve y tu nombre se vuelve punto de encuentro. Por eso cobramos poco y solo cuando las cosas funcionan: datos claros, cuentas claras, eventos claros. Es un proyecto por y para la comunidad: empezamos en Arequipa y crecemos juntos, ciudad por ciudad.",
+ ctaH:"Llenemos tu próxima fecha",ctaP:"Escríbeme, registramos tu local juntos y te presento a organizadores de la escena que buscan fecha.",wa:"Hola, tengo un local y quiero publicar mis fechas en UNDER"},
+{id:"artista",tab:"Artistas y DJs",para:"Artistas y DJs",
+ hook:"Mucha gente va a los eventos por ti, pero hasta hoy nadie te lo podía demostrar. En UNDER tu público cuenta, literalmente.",
+ que:"<b>UNDER</b> es la plataforma de eventos de Arequipa y existe para ayudarte a brillar. Mientras más crece tu público, más crecen los eventos donde tocas, y todos ganamos.",
+ gains:[["Tu link, tu público.","Cada persona que entra con tu link de invitaciones queda contada como tuya."],["Un argumento para negociar.","Llegas a tu próxima fecha sabiendo cuánta gente mueves. Si el organizador lo comparte, también ves cuánta entró y se quedó en tu set."],["Entras como artista.","Tu QR de artista, sin colas ni listas en papel, y tu horario de set siempre a la vista."],["Te encuentran.","Tu perfil muestra los eventos donde tocaste para que nuevos organizadores te llamen."],["Una sola cuenta.","Si un día organizas tu fecha, cambias de rol con un toque."]],
+ extra:{t:"Tu puntaje, tu top y tus fechas",items:[["Tus referidos te dan puntos.","Cada persona que entra con tu link suma a tu puntaje, y el público califica tu set en la encuesta del día siguiente. Mientras más gente mueves y mejor te califican, más alto llegas."],["El top de DJs y artistas.","Los artistas con mejor puntaje aparecen arriba en el top de UNDER, que ven todos los organizadores de la ciudad cuando arman su line up. El top se reinicia cada 3 meses para que siempre haya chance de llegar arriba, pero tu puntaje se mantiene y tu historia en UNDER se queda contigo."],["Reserva tus fechas desde UNDER.","Los organizadores te reservan con pago previo: tú aseguras tu fecha y UNDER asegura el contacto y el evento, con el acuerdo por escrito. Nada de fechas de palabra que se caen a última hora."],["Cupo para tus invitados.","El organizador te asigna cortesías, por ejemplo 5, y las mandas desde tu QR. Si llega alguien más, pides entradas extra en vivo y te las aprueban con un toque."]]},
+ fees:[["S/ 0","tu perfil y tu QR de artista","free"],["S/ 0","tus links y tu puntaje","free"],["10%","solo de la reserva, cuando te reservan por UNDER","hot"]],
+ lead:"Apoyamos la escena: tu perfil, tus links y tu puntaje son gratis. Solo cuando te reservan por UNDER nos quedamos con una comisión de esa reserva: tú aseguras tu fecha y UNDER asegura el contacto y el evento. No te preocupes por nada, solo por brillar.",
+ notes:["Si organizas tu propio evento, pagas como organizador: S/ 1, S/ 2.50 o S/ 5 por entrada canjeada según su precio, con las primeras 30 de cada evento gratis."],
+ ctaH:"Haz que tu público cuente",ctaP:"Escríbeme, armamos tu perfil hoy y en tu próxima fecha ya tienes tu link.",wa:"Hola, soy artista/DJ y quiero mi perfil en UNDER"},
+{id:"proveedor",tab:"Proveedores",para:"Proveedores y servicios para eventos",
+ hook:"Sonido, luces, seguridad, bartenders y baristas, barra móvil, catering, mozos, decoración, fotografía y video, stands: sin ustedes no hay evento. Pero el trabajo casi siempre llega de boca en boca y los acuerdos quedan en el aire.",
+ que:"<b>UNDER</b> conecta a los organizadores de Arequipa con proveedores confiables y te trata como socio, no como favor: cada reserva deja por escrito fecha, hora, lugar y forma de pago.",
+ gains:[["Tu vitrina.","Tu perfil muestra tu servicio, tu precio de referencia y tu tarifa de reserva."],["Reservas en firme.","El organizador separa tu fecha pagando tu adelanto por UNDER. Los detalles los conversan por WhatsApp."],["Tu reputación suma.","Solo te califica quien te reservó por UNDER. El ranking se reinicia cada 3 meses para que siempre puedas llegar arriba, pero tus reseñas y tu puntaje se mantienen."]],
+ fees:[["S/ 0","registrarte y publicar tu perfil","free"],["10%","solo de la tarifa de reserva","hot"],["100%","del saldo final, directo y sin comisión","free"]],
+ lead:"Tú eliges tu tarifa de reserva, que es tu adelanto: S/ 30, 50, 100, 200 o 500. Con ella aseguras tu fecha y tu contrato; UNDER asegura el evento y se queda solo con el 10% de ese adelanto, nada más. El saldo final es tuyo: directo y sin comisión.",
+ notes:["Ejemplo: adelanto de S/ 100. UNDER cobra S/ 10 y tú recibes S/ 90.","Estamos armando la red de proveedores de Arequipa: quienes se registran primero son los primeros que ven los organizadores."],
+ vis:"<b>Existimos para que tu trabajo brille.</b> Detrás de cada evento que sale bien hay un sonido que no falla, luces que cambian la noche, una seguridad que cuida a todos y un trago o una comida que la gente recuerda. UNDER nace abajo, en la escena chica, para que esa parte del show tenga el reconocimiento que merece. Cuando un evento sale bien, tu nombre suena, te vuelven a llamar y todos ganamos. Datos claros, cuentas claras, eventos claros: un proyecto por y para la comunidad, que empieza en Arequipa y crece contigo.",
+ ctaH:"Sumemos tu servicio a la red",ctaP:"Escríbeme y publicamos tu perfil esta semana.",wa:"Hola, soy proveedor de eventos y quiero publicar mi servicio en UNDER"},
+{id:"marca",tab:"Marcas",para:"Marcas auspiciadoras",
+ hook:"El público que buscas sale de noche en Arequipa. UNDER sabe dónde, cuántos y a qué hora, porque cada entrada es un QR que se escanea en la puerta.",
+ que:"Con <b>UNDER</b> apoyas a la escena local y mides el resultado con asistencia real, no con likes. Cuando a los eventos les va bien, a las marcas que los acompañan también.",
+ gains:[["Eventos que encajan contigo.","Buscas por género, aforo y zona en la agenda de la escena."],["Auspicio con números.","Gente que entró de verdad, hora pico y perfil de público del evento."],["Activaciones medibles.","Cortesías por link con tu marca: sabes cuántas se canjearon."],["Tu stand, a tu manera.","Vendes con QR o regalas muestras: cargas tus productos, decides cuántas muestras da cada uno por persona, cada entrega se hace escaneando el QR del asistente y al cierre ves cuántas salieron, cuántas ventas hiciste y a qué hora. Sin comisión."],["Datos responsables.","Solo cifras agregadas. Nunca compartimos datos personales de los asistentes."]],
+ fees:[["S/ 0","tus 5 primeros eventos auspiciados","free"],["S/ 200","al mes, desde tu 6.º evento","hot"],["S/ 1000","al año, desde tu 6.º evento","hot"]],
+ lead:"Ver la agenda es gratis y tus 5 primeros eventos con UNDER también, con reportes y stand incluidos. Desde el sexto eliges un plan: S/ 200 al mes o S/ 1000 al año. Y nada más: sin comisión por auspicio, sin comisión por stand. El monto del auspicio lo acuerdas y pagas directo al organizador.",
+ notes:["Estamos sumando las primeras marcas aliadas de Arequipa; los reportes y stands se activan evento por evento con el organizador.","En eventos con entrada pagada, las condiciones del stand se acuerdan con el organizador antes de empezar."],
+ vis:"<b>Existimos para ayudar a brillar a la escena, y tu marca brilla con ella.</b> UNDER nace abajo, en la escena chica, para que organizadores, artistas y proveedores lleguen lejos. Cuando un evento sale bien, los artistas crecen, el organizador repite, los proveedores vuelven a trabajar y la gente se lleva tu marca en el recuerdo de una buena noche. Tu auspicio no es un logo más: es parte de lo que hace posible esa noche, y lo puedes medir. Datos claros, cuentas claras, eventos claros. Es un proyecto por y para la comunidad: empezamos en Arequipa y crecemos juntos, ciudad por ciudad.",
+ ctaH:"Llevemos tu marca a la noche de Arequipa",ctaP:"Escríbeme y te armo una lista de eventos que encajan con tu público, con fechas y aforos.",wa:"Hola, represento una marca y quiero auspiciar eventos con UNDER"},
+{id:"asistente",tab:"Asistentes",para:"Para quien sale de noche",
+ hook:"¿Qué hay este finde en Arequipa? En UNDER está toda la escena en una sola agenda, y no necesitas registrarte para verla.",
+ que:"Cada entrada que compras en <b>UNDER</b> apoya a los organizadores y artistas locales. Tú solo eliges tu noche y entras con tu QR.",
+ gains:[["Toda la escena en una agenda.","Filtra por género, fecha o si es gratis."],["Compra segura.","Pagas con tarjeta. El pago lo procesa Culqi y UNDER no guarda los datos de tu tarjeta."],["QR a tu nombre.","Nadie lo puede copiar ni revender por fuera."],["Entras rápido.","Tu QR se guarda en tu celular y se valida en un segundo, aunque el local no tenga señal."],["Pagas como prefieras.","En barra muestras tu QR y se cobra a tu tarjeta o a tu saldo UNDER, aunque no haya señal y sin esperar que llegue el Yape. Si prefieres, también puedes pagar en efectivo."],["Una cuenta con Google.","Sin contraseñas nuevas. La misma cuenta te sirve si mañana organizas."],["Si no puedes ir, no pierdes tu entrada.","La publicas en reventa desde la app y al toque aparece en la página del evento, justo debajo de las entradas oficiales. Quien la compra paga tu precio (con un tope que fija el organizador para que nadie especule) más S/ 5 para UNDER, y tú recibes tu dinero o saldo UNDER apenas se confirma. Si ya tienes a quién dársela, también puedes cederla directo: quien la recibe paga S/ 5 por el cambio de nombre, y en eventos free pass es gratis. En ambos casos le llega un QR nuevo con su nombre y DNI y el tuyo deja de valer: sin estafas ni entradas falsas. Si nadie la compra, sigue siendo tuya."]],
+ steps:{t:"Pagar con tarjeta, como en Airbnb",items:["Guardas tu tarjeta una sola vez en la app. La protege Culqi y UNDER no ve tu número.","Al entrar, tu banco separa un monto como garantía, por ejemplo S/ 20. No es un cobro.","En la barra muestras tu QR y lo que pides se anota. Funciona aunque no haya internet. Si gastas más de lo separado, la app te avisa.","Al final de la noche se cobra todo junto, se libera lo que sobró y te llega el detalle.","Si el banco estaba caído, te cobramos apenas vuelva. Si en una semana no se puede cobrar, tu cuenta se pausa hasta que pagues, y puedes apelar si es un error."]},
+ extra:{t:"Beneficios por usar UNDER",items:[["Regalos del evento.","Cada evento elige un beneficio para quien paga con UNDER: un trago de cortesía, 10% en barra u otro."],["Puntos UNDER.","Ganas puntos por asistir y por calificar el evento al día siguiente, y los canjeas por cortesías."]]},
+ fees:[["S/ 0","ver la agenda y crear tu cuenta","free"],["S/ 0","de comisión UNDER sobre tu entrada","free"],["Precio","el que fija el organizador, nada más"]],
+ lead:"Pagas el precio de la entrada y punto. Los eventos gratis siguen siendo gratis.",
+ notes:["Cambiar quién usa una entrada cuesta siempre S/ 5, sea por reventa en UNDER o cediéndola a alguien, y lo paga quien la recibe. En eventos free pass es gratis.","Las invitaciones que te mandan amigos o artistas llegan como QR a tu nombre.","Si un evento se cancela, recibes tu dinero de vuelta."],
+ vis:"<b>Existimos para ayudar a brillar a la escena, y la escena eres tú.</b> UNDER nace abajo, en la escena chica, para que organizadores, artistas, locales y proveedores lleguen lejos. Cada entrada que compras por UNDER les llega directo y les ayuda a hacer la próxima noche todavía mejor. Cuando un evento sale bien, tú la pasas mejor, los artistas crecen y la escena se mueve. Datos claros, cuentas claras, eventos claros. Es un proyecto por y para la comunidad: empezamos en Arequipa y crecemos juntos, ciudad por ciudad.",
+ ctaH:"Elige tu próxima noche",ctaP:"Entra a la agenda de UNDER. ¿Haces eventos o conoces a alguien que los hace? Escríbeme.",wa:"Hola, quiero saber más de UNDER"}
+];
+const ic=c=>`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#24164a"/><use href="#st" transform="translate(14 14) scale(.75)" fill="${c}"/></svg>`;
+const $=id=>document.getElementById(id);
+const tabs=$("tabs");
+tabs.innerHTML=C.map(c=>`<button class="tab" role="tab" type="button" id="t-${c.id}" data-id="${c.id}" aria-selected="false">${c.tab}</button>`).join("");
+function show(id,push){
+  const c=C.find(x=>x.id===id)||C[0];
+  tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.id===c.id));
+  $("para").innerHTML=`Carta para<b>${c.para}</b>`;
+  $("txt").innerHTML=`<p class="hola">Hola,</p><p>${c.hook}</p><p>${c.que}</p>${c.secs?`<div class="idx">${c.secs.map((x,k)=>`<button type="button" data-to="s${k}">${x.t.split(":")[0]}</button>`).join("")}<button type="button" data-to="aside">Cuánto cuesta</button></div>${c.secs.map((x,k)=>`<h3 class="st" id="s${k}">${x.t}</h3><ul class="gains">${x.items.map((g,i)=>`<li>${ic(["#ff2e93","#4fd1ff","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul>${x.steps?`<p class="sec">${x.steps.t}</p><ol class="steps">${x.steps.items.map(s=>`<li>${s}</li>`).join("")}</ol>`:""}`).join("")}`:""}${c.gains.length?`<p class="sec">Lo que ganas</p><ul class="gains">${c.gains.map((g,i)=>`<li>${ic(["#ff2e93","#4fd1ff","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul>`:""}${c.why?`<p class="sec">Por qué conviene vender con UNDER</p><ul class="gains">${c.why.map((g,i)=>`<li>${ic(["#4fd1ff","#ff2e93","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul>`:""}${c.net?`<p class="sec">${c.net.t}</p><ul class="gains">${c.net.items.map((g,i)=>`<li>${ic(["#4fd1ff","#ff2e93","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul>`:""}${c.steps?`<p class="sec">${c.steps.t}</p><ol class="steps">${c.steps.items.map(s=>`<li>${s}</li>`).join("")}</ol>`:""}${c.extra?`<p class="sec">${c.extra.t}</p><ul class="gains">${c.extra.items.map((g,i)=>`<li>${ic(["#efeaff","#ff2e93","#4fd1ff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul>`:""}<p class="sec">Nuestra visión</p><p>${c.vis||`<b>Existimos para ayudarlos a brillar.</b> UNDER nace abajo, en la escena chica, para que organizadores y artistas lleguen lejos. Cuando un evento sale bien, los artistas crecen, el local se llena, los proveedores trabajan y todos ganamos. Por eso cobramos poco y solo cuando las cosas funcionan: datos claros, cuentas claras, eventos claros. Es un proyecto por y para la comunidad: empezamos en Arequipa y crecemos juntos, ciudad por ciudad.`}</p><p class="up">UNDER: de abajo hasta las estrellas.</p>`;
+  $("aside").innerHTML=`<h3>Cómo se cobra, sin letra chica</h3>${c.paidT?`<p class="gt">${c.paidT}</p>`:""}<p class="lead">${c.lead}</p><div class="fees${c.fees.length%2?" one":""}">${c.fees.map(f=>`<div class="fee ${f[2]||""}"><b>${f[0]}${f[3]?`<small>${f[3]}</small>`:""}</b><span>${f[1]}</span></div>`).join("")}</div>${c.free?`<div class="fp"><p class="fpt">Eventos gratis (free pass)</p><ul class="notes">${c.free.map(n=>`<li><span>${n}</span></li>`).join("")}</ul>${c.comm?`<p class="comm">${c.comm}</p>`:""}</div>`:""}${(c.groups||[]).map(g=>`<div class="grp"><p class="gt">${g.t}</p><ul class="notes">${g.items.map(n=>`<li><span>${n}</span></li>`).join("")}</ul></div>`).join("")}${c.notes.length?`<ul class="notes">${c.notes.map(n=>`<li><span>${n}</span></li>`).join("")}</ul>`:""}`;
+  $("ctaH").textContent=c.ctaH;$("ctaP").textContent=c.ctaP;
+  $("wa").href="https://wa.me/51904589554?text="+encodeURIComponent(c.wa);
+  const m=$("letter");m.style.animation="none";void m.offsetWidth;m.style.animation="";
+  if(push&&location.hash!=="#"+c.id)history.replaceState(null,"","#"+c.id);
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;show(b.dataset.id,true);b.scrollIntoView({block:"nearest",inline:"nearest"})});
+tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=C.findIndex(c=>$("t-"+c.id).getAttribute("aria-selected")==="true");const n=C[(i+(e.key==="ArrowRight"?1:C.length-1))%C.length];show(n.id,true);$("t-"+n.id).focus()});
+$("txt").addEventListener("click",e=>{const b=e.target.closest("[data-to]");if(b)$(b.dataset.to).scrollIntoView({behavior:"smooth"})});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;let h="";
+for(let i=0;i<120;i++){const x=rnd()*1440,y=rnd()*380,r=rnd()*1.6+.3;h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="${rnd()<.15?"#4fd1ff":"#efeaff"}" opacity="${(.35+rnd()*.6).toFixed(2)}"${i%9===0?` class="tw" style="animation-delay:${(rnd()*3).toFixed(1)}s"`:""}/>`}
+[[180,80,1.4,"#4fd1ff"],[640,50,1,"#ff2e93"],[1340,120,1.2,"#efeaff"],[820,170,.8,"#4fd1ff"]].forEach(([x,y,k,c])=>h+=`<use href="#st" transform="translate(${x} ${y}) scale(${k})" fill="${c}"/>`);
+$("stars").innerHTML=h;
+}
+</script>
