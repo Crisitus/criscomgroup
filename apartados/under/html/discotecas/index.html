@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UNDER para la noche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE a one-page sales sheet a founder hands to a club owner: close, concrete, no jargon
+   IDEA the door of the club at night: the phone at the door IS the product, under the Arequipa sky
+   PICTURE a phone at the door showing the live head count ring and the list with Yape checked, VIP, DNI
+   COLOUR UNDER night: ground #07060C, lavanda ink, morado leads, magenta accent, celeste support
+   TYPE Unbounded (titles, figures) + Manrope (text) + Instrument Serif italic only for the lema
+   LAYOUT tabs per type of club; sheet: hero text + phone, Yape block, 6 gains, prices, Fundador, contact */
+:root{color-scheme:dark;--bg:#07060c;--bg2:#110d1e;--ink:#efeaff;--mute:#a39cc0;--line:#2a2340;--pur:#7b2ff7;--mag:#ff2e93;--cel:#4fd1ff;--soft:#cfc7ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:8px max(5vw,16px,env(safe-area-inset-right,0px)) 8px max(5vw,16px,env(safe-area-inset-left,0px))}
+nav .in{max-width:1000px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:48px}
+nav .t{font:700 14px Manrope,sans-serif;color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3b2f63;background:transparent;color:var(--mute);font:700 14px Manrope,sans-serif;cursor:pointer}
+.tab:hover{color:var(--ink);border-color:var(--cel)}
+.tab[aria-selected=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.tab:focus-visible{outline:2px solid var(--cel);outline-offset:2px}
+.wrap{padding:clamp(16px,3vw,40px) max(4vw,12px)}
+.sheet{max-width:1000px;margin:auto;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#0b0820,#1a0d3a 60%,#2b0d3f);padding:clamp(22px,4vw,40px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hrow{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(18px,4vw,40px);align-items:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,30px);position:relative}
+.logo{height:30px;width:auto;display:block}
+.chip{font:700 13px Manrope,sans-serif;color:#fff;background:rgba(123,47,247,.35);border:1px solid #6b44c9;border-radius:999px;padding:6px 12px}
+.lema{font:italic 400 24px/1.1 "Instrument Serif",serif;color:var(--cel);margin-bottom:10px}
+.hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.05}
+.hero .sub{margin-top:14px;font-size:17px;color:#d9d1f5;max-width:46ch}
+.phone{justify-self:center;width:min(100%,280px);background:#0d0a18;border:1.5px solid #3b2f63;border-radius:34px;padding:14px;box-shadow:0 24px 60px rgba(123,47,247,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.ph-h{display:flex;justify-content:space-between;align-items:center;font:700 12px Manrope,sans-serif;color:var(--mute);padding:2px 6px 10px}
+.ring{position:relative;width:150px;height:150px;margin:2px auto 8px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .n b{font:800 34px/1 Unbounded,sans-serif}
+.ring .n span{font:600 12px Manrope,sans-serif;color:var(--mute);margin-top:4px}
+.warn{font:700 12px Manrope,sans-serif;color:#ffd0e6;background:rgba(255,46,147,.14);border:1px solid rgba(255,46,147,.45);border-radius:12px;padding:7px 10px;text-align:center;margin-bottom:10px}
+.lst{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#161126;border-radius:12px;padding:8px 10px;font-size:13px}
+.row b{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{color:var(--mute);font-size:12px}
+.tag{font:700 11px Manrope,sans-serif;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.t-ok{background:rgba(79,209,255,.16);color:var(--cel)}
+.t-vip{background:rgba(255,46,147,.18);color:#ff7dbb}
+.t-li{background:rgba(123,47,247,.25);color:#c9b2ff}
+.body{padding:clamp(22px,4vw,40px);display:grid;gap:clamp(22px,3vw,32px)}
+.yape{border-radius:22px;padding:clamp(18px,3vw,26px);background:linear-gradient(120deg,#22104d,#3a128a 55%,#5a1270)}
+.yape h2{font-size:clamp(22px,3vw,30px)}
+.yape .lead{color:#e6ddff;margin-top:8px;max-width:62ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.opt{background:rgba(7,6,12,.55);border-radius:16px;padding:16px}
+.opt h3{font-size:16px;color:#fff}
+.opt p{color:#ddd4fb;font-size:15px;margin-top:6px}
+.no{margin-top:14px;font:700 15px Manrope,sans-serif;color:#fff}
+.no span{color:#ffb3d6}
+.gains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px;list-style:none;margin:0;padding:0}
+.gains li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;color:var(--soft);font-size:15px}
+.gains li b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.ic{width:34px;height:34px;border-radius:10px;background:#1c1338;display:grid;place-items:center}
+.ic svg{width:20px;height:20px;fill:none;stroke:var(--cel);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sec{font:700 clamp(20px,2.6vw,26px) Unbounded,sans-serif}
+.price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px}
+.box h3{font-size:16px}
+.fees{display:grid;gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.fee{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);padding:10px 14px}
+.fee b{font:800 22px Unbounded,sans-serif;white-space:nowrap}
+.fee span{color:var(--soft);font-size:14px;line-height:1.35}
+.fee.free b{color:var(--cel);font-size:20px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.plan{background:var(--bg);border:1px solid #3b2f63;border-radius:14px;padding:12px 14px}
+.plan.hot{border-color:var(--mag)}
+.plan b{display:block;font:800 22px Unbounded,sans-serif;white-space:nowrap}
+.plan span{display:block;color:var(--soft);font-size:13px;line-height:1.4;margin-top:4px}
+.ex{margin-top:12px;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px}
+.ex b{color:var(--ink)}
+.fine{font-size:13px;color:var(--mute);margin-top:8px}
+.fund{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border:1.5px solid var(--mag);border-radius:22px;padding:18px 20px;background:radial-gradient(120% 140% at 0 0,rgba(255,46,147,.18),transparent 60%),#120c22}
+.seal{width:84px;height:84px}
+.fund h3{font-size:clamp(18px,2.4vw,22px)}
+.fund p{color:var(--soft);margin-top:6px;font-size:15px}
+.fund .cupos{display:inline-block;margin-top:8px;font:700 13px Manrope,sans-serif;color:#fff;background:var(--mag);border-radius:999px;padding:4px 12px}
+.cta{background:linear-gradient(120deg,#3a128a,#7b2ff7 50%,#ff2e93);padding:clamp(20px,3.5vw,32px) clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center}
+.cta h2{font-size:clamp(20px,2.8vw,28px)}
+.cta .ask{color:#f3edff;margin-top:8px;font-size:15px}
+.sig{background:rgba(7,6,12,.55);border-radius:18px;padding:16px 18px}
+.sig .name{font:italic 400 32px/1 "Instrument Serif",serif;color:#fff}
+.sig .role{font-weight:700;margin-top:4px;font-size:14px}
+.sig p{color:#e8e0ff;font-size:15px;overflow-wrap:anywhere;margin-top:6px}
+.sig .num{font:700 18px Unbounded,sans-serif;color:#fff;white-space:nowrap}
+.foot{padding:12px clamp(22px,4vw,40px);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.hrow,.price,.cta{grid-template-columns:minmax(0,1fr)}.gains,.two{grid-template-columns:minmax(0,1fr)}.phone{width:min(100%,300px)}.fund{grid-template-columns:minmax(0,1fr)}.seal{width:64px;height:64px}.tabs{margin-left:0}}
+.price{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)!important}
+.lead2{color:var(--soft);margin-top:8px;max-width:60ch}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tier{background:var(--bg2);border:1px solid #3b2f63;border-radius:18px;padding:16px 18px}
+.tier.hot{border-color:var(--mag);background:radial-gradient(120% 120% at 0 0,rgba(255,46,147,.14),transparent 60%),var(--bg2)}
+.tier .tl{display:block;font:700 14px Manrope,sans-serif;color:var(--cel)}
+.tier b{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font:800 32px/1.1 Unbounded,sans-serif;margin-top:6px;white-space:nowrap}
+.tier b small{font:600 14px Manrope,sans-serif;color:var(--mute)}
+.tier .yr{display:block;font-size:14px;color:var(--soft);margin-top:4px}.tier .yr b{display:inline;font:800 16px Unbounded,sans-serif;color:var(--ink);margin:0}.tier .yr em{font-style:normal;font-weight:700;font-size:12px;color:#fff;background:var(--pur);border-radius:999px;padding:2px 8px;margin-left:4px;white-space:nowrap}
+.tier>span:last-child{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+.pnotes{display:grid;gap:6px;font-size:15px;color:var(--soft)}.pnotes b{color:var(--ink)}
+.ex2{color:var(--ink);font-weight:700}
+.pick{max-width:1000px;margin:0 auto clamp(14px,2.5vw,24px)}
+.pick h2{font-size:clamp(20px,2.6vw,26px);margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{text-align:left;cursor:pointer;background:var(--bg2);border:1.5px solid var(--line);border-radius:18px;padding:14px;color:var(--ink);font:inherit;display:grid;gap:6px;align-content:start;min-height:44px}
+.card:hover{border-color:var(--cel)}.card:focus-visible{outline:2px solid var(--cel);outline-offset:2px}
+.card[aria-pressed=true]{border-color:var(--pur);background:linear-gradient(160deg,#2a1560,#160f2c)}
+.card .ic{width:36px;height:36px}
+.card b{font:700 16px Unbounded,sans-serif;line-height:1.2}
+.card span{font-size:14px;color:var(--soft);line-height:1.4}
+.card small{font-size:13px;color:var(--mute);line-height:1.35}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.exp .pick{display:none}.exp .tiers{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* export mode: fixed-size sheet, no nav */
+.exp nav{display:none}.exp .wrap{padding:0}.exp .sheet{border-radius:0;border:0;max-width:none;width:1080px}
+.exp .hrow{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr)}.exp .gains,.exp .two,.exp .price{grid-template-columns:repeat(2,minmax(0,1fr))}.exp .cta{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.exp .fund{grid-template-columns:auto minmax(0,1fr)}
+@media(prefers-reduced-motion:no-preference){.arc{transition:stroke-dashoffset .9s ease}}
+</style>
+</head>
+<body>
+<div class="wrap"><section class="pick"><h2>¿Para quién es la propuesta?</h2><div class="cards" id="cards"></div></section><article class="sheet" id="sheet" aria-live="polite"></article></div>
+<script>
+{
+const LOGO=`<svg class="logo" role="img" aria-label="UNDER" xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 540.5 170"><defs><linearGradient id="gU" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd1ff"/><stop offset=".5" stop-color="#7b2ff7"/><stop offset="1" stop-color="#ff2e93"/></linearGradient></defs><g transform="translate(0 27) scale(1.0000 1.0000)"><path d="M0 0H17V36A23 16 0 0 0 63 36V0H80V38A40 38 0 0 1 0 38Z" fill="url(#gU)"/><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" transform="translate(40 22) scale(1)" fill="#ff2e93"/></g><path d="M166.0 83.4 159.3 84.8V25.0H181.9V100.0H152.7L112.4 40.199999999999996L119.0 38.8V100.0H96.5V25.0H126.6ZM231.4 25.0Q244.9 25.0 255.05 29.65Q265.20000000000005 34.3 270.85 42.699999999999996Q276.5 51.099999999999994 276.5 62.5Q276.5 73.8 270.85 82.25Q265.20000000000005 90.7 255.05 95.35Q244.9 100.0 231.4 100.0H192.8V25.0ZM215.9 89.9 205.20000000000002 79.3H233.20000000000002Q239.3 79.3 243.75 77.25Q248.20000000000002 75.2 250.60000000000002 71.4Q253.0 67.6 253.0 62.5Q253.0 57.3 250.60000000000002 53.55Q248.20000000000002 49.8 243.75 47.75Q239.3 45.699999999999996 233.20000000000002 45.699999999999996H205.20000000000002L215.9 35.099999999999994ZM349.90000000000003 54.3V70.7H294.20000000000005V54.3ZM310.1 62.5 305.40000000000003 91.5 296.3 81.4H353.40000000000003V100.0H282.3L287.90000000000003 62.5L282.3 25.0H352.90000000000003V43.599999999999994H296.3L305.40000000000003 33.5ZM378.80000000000007 57.4H405.00000000000006Q409.40000000000003 57.4 411.85 55.4Q414.30000000000007 53.4 414.30000000000007 49.599999999999994Q414.30000000000007 45.8 411.85 43.8Q409.40000000000003 41.8 405.00000000000006 41.8H375.50000000000006L386.00000000000006 31.0V100.0H362.70000000000005V25.0H408.50000000000006Q417.20000000000005 25.0 423.80000000000007 28.1Q430.40000000000003 31.200000000000003 434.1 36.7Q437.80000000000007 42.199999999999996 437.80000000000007 49.599999999999994Q437.80000000000007 56.8 434.1 62.35Q430.40000000000003 67.9 423.80000000000007 70.95Q417.20000000000005 74.0 408.50000000000006 74.0H378.80000000000007ZM388.80000000000007 64.9H414.70000000000005L440.50000000000006 100.0H413.80000000000007Z" fill="#efeaff"/><mask id="m1" maskUnits="userSpaceOnUse" x="446.50000000000006" y="0" width="30" height="30"><rect x="446.50000000000006" y="0" width="30" height="30" fill="#fff"/><circle cx="468.25" cy="9.75" r="11.25" fill="#000"/></mask><circle cx="461.50" cy="15.00" r="13.50" fill="#4fd1ff" mask="url(#m1)"/></svg>`;
+const I={
+qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>',
+lst:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+ppl:'<path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8"/>',
+star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+wifi:'<path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M3 3l18 18"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+id:'<path d="M3 5h18v14H3zM7 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0M6 16a3 3 0 0 1 6 0M14 9h4M14 13h4"/>',
+cal:'<path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/>',
+gauge:'<path d="M4 18a8 8 0 1 1 16 0M12 18l4-6M4 18h16"/>',
+tix:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3zM13 4v16"/>',
+wave:'<path d="M2 12h3l2-6 4 12 3-9 2 3h6"/>',
+gift:'<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9S10 4 7.5 5 9 9 12 9zM12 9s2-5 4.5-4S15 9 12 9z"/>'
+};
+const G={
+lista:['lst','Lista con QR, sin papel','Cada invitado recibe su QR con nombre y DNI. En la puerta se escanea en un segundo y nadie entra dos veces con la misma captura.'],
+prom:['ppl','Cada promotor con su link','Ves cuánta gente jala cada uno, armas el ranking del mes y premias con cortesías que suman puntos.'],
+vip:['star','VIP con su propio QR','Entradas VIP, lista VIP y cortesías separadas de la general, con su cupo y su puerta si la tienes.'],
+aforo:['gauge','Aforo en vivo en tu celular','Entrada y salida escaneadas: sabes cuántos hay adentro. Tú pones tu tope y te avisamos cuando te acercas; tú decides qué hacer.'],
+insp:['id','Listo si hay inspección','Si llega un operativo, tienes en el celular cuántas personas hay adentro y la lista de quién entró con nombre y DNI.'],
+off:['wifi','La puerta funciona sin señal','El escáner valida aunque se caiga el internet y sincroniza cuando vuelve.'],
+staff:['qr','QR para tu equipo','DJs, seguridad, barra y staff entran con su propio QR, incluido en tu plan.'],
+rep:['chart','Reporte al cierre','Hora pico, cuántos por promotor, cuántos VIP, cuántos por lista y cuánto vendiste. Cuentas claras al cerrar.'],
+fechas:['cal','Alquila tus noches libres','Publicas gratis tus fechas libres y los promotores de Arequipa te encuentran y te reservan con todo por escrito.'],
+fases:['tix','Preventa por fases','Preventa 1, preventa 2 y puerta, cada una con su precio y su cupo. Tú decides cuándo abrir la siguiente.'],
+linkdj:['ppl','Un link para cada DJ','Sabes cuánta gente jala cada artista y armas tu próximo line up con números, no con likes.'],
+prov:['cal','Local y proveedores en un solo lugar','Encuentras local, sonido, luces y seguridad en UNDER, reservas con todo por escrito y ves sus reseñas.'],
+cort:['gift','Cortesías con control','Cada cortesía tiene dueño y límite. Sabes quién la dio, a quién y si de verdad vino.']
+};
+const V={
+universitaria:{tab:'Rumba universitaria',ico:'ppl',line:'Promotores, lista y cover, las noches que abras.',chip:'Rumba universitaria',per:'noche',
+ h1:'Tu lista de cada noche, sin papel ni capturas falsas.',
+ sub:'Tus promotores jalan gente con su propio link, tú sigues cobrando con Yape y en la puerta solo se escanea.',
+ ph:{t:'Puerta principal',h:'Vie · 00:41',n:318,cap:400},
+ rows:[['Valeria Q.','DNI ••• 4821 · Yape','t-ok','Pagado'],['Diego M.','Lista de Bruno','t-li','Lista'],['Fernanda R.','DNI ••• 1093','t-vip','VIP']],
+ g:['lista','prom','aforo','insp','off','rep'],
+ ex:'Por ejemplo: abras 2 noches a la semana o 6, con 150 o 280 personas, tu plan cuesta lo mismo.',
+ cta:'¿Probamos una noche sin costo?',ask:'Paso por tu local, dejamos lista la puerta y vemos juntos tu primera noche con UNDER.'},
+discoteca:{tab:'Discotecas',ico:'chart',line:'Varias puertas, VIP y mucho aforo.',chip:'Discotecas',per:'noche',
+ h1:'Puerta rápida, aforo a la vista, cuentas claras.',
+ sub:'Varias puertas escaneando a la vez, VIP separado de la general y cuánta gente hay adentro, en vivo en tu celular.',
+ ph:{t:'Puerta 2 · General',h:'Sáb · 01:15',n:742,cap:900},
+ rows:[['Andrea P.','General · Yape','t-ok','Pagado'],['Rodrigo S.','Entrada VIP · Yape','t-vip','VIP'],['Luis C.','Lista de Camila','t-li','Lista']],
+ g:['aforo','vip','insp','off','staff','fechas'],
+ ex:'Por ejemplo: abras 3 noches a la semana o todas, llenas o a medias, el mes te cuesta lo mismo.',
+ cta:'¿Paso por tu local y lo vemos en 15 minutos?',ask:'Te muestro la puerta funcionando con tu equipo y dejamos lista tu primera noche.'},
+lounge:{tab:'Clubes y lounges',ico:'star',line:'Lista de invitados, anfitriones y cortesías.',chip:'Clubes y lounges',per:'noche',
+ h1:'Cada invitado, recibido por su nombre.',
+ sub:'Tu anfitrión ve en la puerta quién llega y quién lo invitó. Cobras con Yape como siempre, sin capturas ni listas en papel.',
+ ph:{t:'Recepción',h:'Sáb · 23:52',n:164,cap:220},
+ rows:[['Camila T.','Invitada de Paola','t-vip','VIP'],['Martín A.','Cortesía de la casa','t-li','Cortesía'],['Sofía L.','DNI ••• 7302 · Yape','t-ok','Pagado']],
+ g:['vip','cort','lista','aforo','insp','rep'],
+ ex:'Por ejemplo: abras pocas noches o casi todas, tu lista y tus cortesías no te cuestan más por persona.',
+ cta:'¿Lo probamos en tu próxima noche?',ask:'Paso por tu local, armamos tu lista de invitados en UNDER y recibimos juntos a tu gente.'},
+electronica:{tab:'Electrónica',ico:'wave',line:'Line up, preventa por fases y puerta en QR.',chip:'organizadores de electrónica',per:'evento',
+ h1:'Tu line up vende. Ahora sabes quién vendió.',
+ sub:'Preventa por fases, un link para cada DJ y la puerta en QR aunque el local no tenga señal. Cobras con Yape como siempre.',
+ ph:{t:'Puerta del evento',h:'Sáb · 02:10',n:486,cap:600},
+ rows:[['Mateo V.','Preventa 1 · Yape','t-ok','Pagado'],['Ariana G.','Vino por el link de DJ Nox','t-li','Link DJ'],['Joaquín P.','Preventa 2 · tarjeta','t-ok','Pagado']],
+ g:['fases','linkdj','off','aforo','prov','rep'],
+ ex:'Por ejemplo: hagas una fecha al mes o varias, el plan cuesta lo mismo y tus preventas no pagan comisión a UNDER.',
+ cta:'¿Lo probamos en tu próxima fecha?',ask:'Armamos juntos tu preventa, los links de tus DJs y la puerta de tu próximo evento.'}
+};
+const keys=Object.keys(V);
+const TIERS=[['Hasta 300 personas','S/200','S/2000','Rumba universitaria, clubes y eventos medianos.'],['Hasta 800 personas','S/350','S/3500','Discotecas y eventos grandes.'],['Más de 800 personas','S/500','S/5000','Alto aforo y festivales.']];
+function stars(){let s='';let x=7;for(let i=0;i<70;i++){x=(x*9301+49297)%233280;const a=x/233280;x=(x*9301+49297)%233280;const b=x/233280;x=(x*9301+49297)%233280;const r=(x/233280)*1.3+.3;s+=`<circle cx="${(a*1000).toFixed(1)}" cy="${(b*420).toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.25+r/2.2).toFixed(2)}"/>`}
+return `<svg class="stars" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}<path d="M0 420 L250 330 L380 270 L470 300 L560 240 L700 320 L1000 380 V420Z" fill="#150a2c" opacity=".7"/></svg>`}
+function ring(n,cap){const C=2*Math.PI*64,p=Math.min(n/cap,1);return `<div class="ring"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd1ff"/><stop offset=".55" stop-color="#7b2ff7"/><stop offset="1" stop-color="#ff2e93"/></linearGradient></defs><circle cx="75" cy="75" r="64" fill="none" stroke="#221a3b" stroke-width="12"/><circle class="arc" cx="75" cy="75" r="64" fill="none" stroke="url(#gR)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-p)).toFixed(1)}"/></svg><div class="n"><b>${n}</b><span>adentro ahora</span></div></div>`}
+const seal=`<svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd1ff"/><stop offset=".5" stop-color="#7b2ff7"/><stop offset="1" stop-color="#ff2e93"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="#1a0f33" stroke="url(#gS)" stroke-width="4"/><circle cx="50" cy="50" r="37" fill="none" stroke="#3b2f63" stroke-dasharray="2 4"/><path d="M30 34H38V52A12 9 0 0 0 62 52V34H70V53A20 19 0 0 1 30 53Z" fill="url(#gS)"/><path d="M50 36C50.6 40 51.6 41 55 42 51.6 43 50.6 44 50 48 49.4 44 48.4 43 45 42 48.4 41 49.4 40 50 36Z" fill="#ff2e93"/><text x="50" y="80" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="9" fill="#efeaff">FUNDADOR</text></svg>`;
+function render(k){const v=V[k];
+document.getElementById('sheet').innerHTML=`
+<header class="hero">${stars()}
+<div class="top">${LOGO}<span class="chip">Propuesta para ${v.chip.charAt(0).toLowerCase()==v.chip.charAt(0)?v.chip:v.chip.toLowerCase()}</span></div>
+<div class="hrow"><div><p class="lema">Donde nacen las estrellas</p><h1>${v.h1}</h1><p class="sub">${v.sub}</p></div>
+<div class="phone" aria-label="Así se ve la puerta en UNDER (ejemplo)"><div class="ph-h"><span>${v.ph.t}</span><span>${v.ph.h}</span></div>
+${ring(v.ph.n,v.ph.cap)}<div class="warn">Te acercas a tu aforo: ${v.ph.n} de ${v.ph.cap}</div>
+<div class="lst">${v.rows.map(r=>`<div class="row"><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="tag ${r[2]}">${r[3]}</span></div>`).join('')}</div></div></div>
+</header>
+<div class="body">
+<section class="yape"><h2>Sigue cobrando con Yape.</h2>
+<p class="lead">No te pedimos que cambies cómo te pagan tus clientes. Elige cómo quieres trabajar, ${v.per=='noche'?'noche a noche':'evento por evento'}:</p>
+<div class="two"><div class="opt"><h3>Yape dentro de UNDER</h3><p>Tu cliente paga con Yape o tarjeta en tu link de UNDER (pasarela Culqi) y recibe su QR al toque. El pago se confirma solo y te depositamos a tu cuenta.</p></div>
+<div class="opt"><h3>Tu Yape de siempre</h3><p>Sigues cobrando a tu número. Registras nombre y DNI del cliente en UNDER y le llega su QR. UNDER solo controla la puerta.</p></div></div>
+<p class="no">Se acabaron <span>las capturas falsas</span>, <span>las listas en papel</span> y <span>los reclamos en la puerta</span>.</p></section>
+<section><h2 class="sec" style="margin-bottom:16px">Lo que tienes en cada ${v.per}</h2>
+<ul class="gains">${v.g.map(id=>{const g=G[id];return `<li><span class="ic"><svg viewBox="0 0 24 24">${I[g[0]]}</svg></span><div><b>${g[1]}</b>${g[2]}</div></li>`}).join('')}</ul></section>
+<section class="price"><div class="ph2"><h2 class="sec">Un precio fijo al mes. Sin comisión por entrada.</h2>
+<p class="lead2">Pagas lo mismo con el local lleno o a medias. Queremos crecer contigo, no cobrarte por cada persona.</p></div>
+<div class="tiers">${TIERS.map((t,i)=>`<div class="tier${i==0?' hot':''}"><span class="tl">${t[0]} por ${v.per}</span><b>${t[1]}<small>al mes</small></b><span class="yr">o <b>${t[2]}</b> al año <em>2 meses gratis</em></span><span>${t[3]}</span></div>`).join('')}</div>
+<div class="pnotes"><p><b>Plan anual:</b> pagas 10 meses y usas 12. Ahorras S/400, S/700 o S/1000 según tu plan.</p><p><b>Incluye:</b> entradas y listas ilimitadas, VIP, cortesías, staff, aforo en vivo y reportes. Puedes cambiar de plan si tu local crece.</p><p class="ex2">${v.ex}</p><p class="fine">Si tus clientes pagan dentro de UNDER (Yape o tarjeta), la comisión de la pasarela Culqi va aparte. Con tu Yape de siempre no hay comisión.</p></div>
+</section>
+<section class="fund">${seal}<div><h3>Prueba ${v.per=='noche'?'tu primera noche':'tu primer evento'} gratis</h3>
+<p>Los 10 primeros que se sumen antes de marzo de 2027 tienen ${v.per=='noche'?'su primera noche':'su primer evento'} 100% gratis (hasta 300 personas) y el sello Fundador UNDER en su perfil. Sin compromiso: si no te convence, no sigues.</p>
+<span class="cupos">Solo 10 cupos</span></div></section>
+</div>
+<section class="cta"><div><h2>${v.cta}</h2>
+<p class="ask">${v.ask} Datos claros, cuentas claras, eventos claros.</p></div>
+<div class="sig"><div class="name">Crisitus</div><div class="role">Fundador de UNDER</div><p>WhatsApp <span class="num">904 589 554</span></p><p>ventas@criscomgroup.com.pe</p></div></section>
+<div class="foot"><span>UNDER · Arequipa</span><span>De abajo hasta las estrellas</span></div>`;
+for(const b of document.querySelectorAll('.card'))b.setAttribute('aria-pressed',b.dataset.k===k)}
+document.getElementById('cards').innerHTML=keys.map(k=>`<button class="card" data-k="${k}" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24">${I[V[k].ico]}</svg></span><b>${V[k].tab}</b><span>${V[k].line}</span></button>`).join('');
+document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;history.replaceState(null,'','#'+b.dataset.k);render(b.dataset.k);document.getElementById('sheet').scrollIntoView({behavior:'smooth',block:'start'})});
+const pick=()=>{const h=location.hash.slice(1);return V[h]?h:keys[0]};
+addEventListener('hashchange',()=>render(pick()));
+if(/export/.test(location.search))document.documentElement.classList.add('exp');
+render(pick());
+}
+</script>
+</body>
+</html>
