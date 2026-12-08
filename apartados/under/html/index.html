@@ -112,14 +112,18 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .sky .bg{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5}
 .sky .role{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-22px);display:flex;flex-direction:column;align-items:center;gap:2px;width:clamp(104px,17vw,170px);padding:0;border:0;background:none;color:var(--ink);cursor:pointer;font:inherit;text-align:center}
 .sky .role svg{width:44px;height:44px;filter:drop-shadow(0 0 10px var(--c));transition:transform .25s}
-.sky .role b{font:700 clamp(12px,1.4vw,15px)/1.2 Unbounded,sans-serif;margin-top:4px}
-.sky .role i{font:400 italic clamp(14px,1.5vw,18px)/1.1 "Instrument Serif",serif;color:var(--mute)}
+.sky .role .lb{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:6px;padding:8px 12px 9px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--bg2) 88%,transparent);transition:border-color .2s,background .2s,box-shadow .2s}
+.sky .role:hover .lb,.sky .role:focus-visible .lb{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--bg2))}
+.sky .role[aria-pressed=true] .lb{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 8px 28px -10px var(--c)}
+.sky .role em{font:800 11px Manrope,sans-serif;font-style:normal;color:var(--c);letter-spacing:.02em}
+.sky .role b{font:700 clamp(12px,1.4vw,15px)/1.2 Unbounded,sans-serif}
+.sky .role i{font:400 italic clamp(14px,1.5vw,17px)/1.1 "Instrument Serif",serif;color:var(--mute)}
 .sky .role:hover svg,.sky .role[aria-pressed=true] svg{transform:scale(1.35) rotate(45deg)}
 .sky .role[aria-pressed=true] b{color:var(--c)}
 .sky .role[aria-pressed=true] svg{filter:drop-shadow(0 0 16px var(--c)) drop-shadow(0 0 4px #fff)}
 .sky .role:focus-visible{outline:2px solid var(--cel);outline-offset:6px;border-radius:12px}
-.who .hint{text-align:center;color:var(--mute);font-size:14px;margin-top:clamp(56px,6vw,64px)}
-@media(max-width:860px){.sky{aspect-ratio:1/1.05}.sky .role svg{width:34px;height:34px}.sky .role{transform:translate(-50%,-17px)}}
+.who .hint{text-align:center;color:var(--mute);font-size:14px;margin-top:clamp(70px,8vw,100px)}
+@media(max-width:860px){.sky{aspect-ratio:1/1.05}.sky .role{width:120px}.sky .role svg{width:30px;height:30px}.sky .role i{display:none}.sky .role .lb{padding:7px 9px}.sky .role{transform:translate(-50%,-17px)}}
 .promo{position:relative;margin-bottom:22px;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,#7b2ff7 35%,transparent),color-mix(in srgb,#ff2e93 30%,transparent));border:1px solid #ff2e93;box-shadow:0 10px 40px -14px #ff2e93}
 .promo .pt{display:inline-block;font:800 11px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#ff2e93;color:#fff;padding:4px 10px;border-radius:999px}
 .promo .ph{font:700 19px/1.2 Unbounded,sans-serif;margin:10px 0 6px}
@@ -178,7 +182,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="k">Cada noche necesita muchas estrellas</p>
   <h2>¿Quién eres en la noche?</h2>
   <div class="sky" id="roles"></div>
-  <p class="hint">Toca tu estrella y lee la carta que es para ti.</p>
+  <p class="hint">Elige la opción que eres tú y se abre tu carta.</p>
 </div></section>
 
 <main id="letter" style="scroll-margin-top:70px">
@@ -240,8 +244,8 @@ const C=[
  que:"<b>UNDER</b> es la plataforma de eventos de la escena: publicas tus fechas libres, recibes propuestas de organizadores y cierran el trato por escrito, con las cuentas de cada uno separadas. <b>Datos claros, cuentas claras, eventos claros.</b>",
  gains:[["Fechas libres a la vista.","Los organizadores las ven y te escriben con su propuesta."],["Reservas en firme.","El organizador separa tu fecha pagando un adelanto por UNDER y el trato queda escrito: quién cobra las entradas, la barra y los stands. El resto lo negocian directo."],["Tu barra, tus cuentas.","Tus ventas se ven en tu propio panel, separadas de las del organizador."],["Tu barra no se cae.","Cobras con el QR UNDER (tarjeta o saldo) o en efectivo, aunque se vaya el internet o el banco entre en mantenimiento a las 12. Cada venta queda protegida: adiós a los Yapes que no llegaron y a las capturas falsas."],["Aforo real.","Con la puerta en QR sabes cuánta gente entró y a qué hora fue el pico."],["Historial que atrae.","Cada buen evento queda en tu perfil y trae a los mejores promotores."]],
  fees:[["S/ 0","registrar tu local y publicar fechas","free"],["10%","solo del adelanto, cuando te reservan por UNDER","hot"],["S/ 200","solo si tu barra vende más de S/ 4000 con UNDER en un evento","hot"]],
- lead:"Pagas en dos casos y nada más. Cuando un organizador te reserva: tú eliges tu adelanto (S/ 30, 50, 100, 200 o 500) y UNDER se queda con el 10%; el alquiler restante es tuyo, directo y sin comisión. Y cuando tu barra tiene una gran noche: si vende más de S/ 4000 registrados en UNDER, pagas S/ 200. Si vende menos, nada.",
- notes:["Ejemplo: adelanto de S/ 200. UNDER cobra S/ 20 y tú recibes S/ 180.","Cada cuenta paga solo por lo que cobra: lo de tu barra lo pagas tú y lo del organizador, él.","Si tú vendes las entradas, pagas por cada entrada canjeada: S/ 1 por entrada de menos de S/ 50 o cortesía, S/ 2.50 por entrada de S/ 50 a S/ 99.99 y S/ 5 por entrada de S/ 100 a más. Las primeras 30 de cada evento son gratis."],
+ lead:"Pagas en dos casos y nada más. Cuando un organizador te reserva: tú eliges tu adelanto (S/ 30, 50, 100, 200 o 500) y UNDER se queda con el 10%; el alquiler restante es tuyo, directo y sin comisión. Y cuando tu barra tiene una gran noche: si vende más de S/ 4000 registrados en UNDER, pagas S/ 200. Si vende menos, nada. Este esquema es para locales que recién empiezan con UNDER.",
+ notes:["Ejemplo: adelanto de S/ 200. UNDER cobra S/ 20 y tú recibes S/ 180.","<b>¿Tienes una discoteca o una marca de eventos ya establecida?</b> Para ti hay un plan fijo según tu aforo: S/ 200, S/ 350 o S/ 500 al mes, y el anual cuesta 10 meses. <a href=\"https://criscomgroup.com.pe/under/discotecas\" style=\"color:var(--cel);font-weight:700\">Mira la propuesta para tu sector</a>.","Cada cuenta paga solo por lo que cobra: lo de tu barra lo pagas tú y lo del organizador, él.","Si tú vendes las entradas, pagas por cada entrada canjeada: S/ 1 por entrada de menos de S/ 50 o cortesía, S/ 2.50 por entrada de S/ 50 a S/ 99.99 y S/ 5 por entrada de S/ 100 a más. Las primeras 30 de cada evento son gratis."],
  vis:"<b>Existimos para ayudar a brillar a la escena, y tu local es su escenario.</b> UNDER nace abajo, en la escena chica, para que organizadores, artistas y proveedores lleguen lejos, y todos necesitan un lugar donde pasar la noche. Cuando un evento sale bien, tu local se llena, la barra vende, la gente vuelve y tu nombre se vuelve punto de encuentro. Por eso cobramos poco y solo cuando las cosas funcionan: datos claros, cuentas claras, eventos claros. Es un proyecto por y para la comunidad: empezamos en Arequipa y crecemos juntos, ciudad por ciudad.",
  ctaH:"Llenemos tu próxima fecha",ctaP:"Escríbeme, registramos tu local juntos y te presento a organizadores de la escena que buscan fecha.",wa:"Hola, tengo un local y quiero publicar mis fechas en UNDER"},
 {id:"artista",tab:"Artistas y DJs",para:"Artistas y DJs",
@@ -304,10 +308,11 @@ function show(id,push){
   fit();
 }
 function fit(){const a=$("aside");a.style.position="";if(innerWidth>860&&a.offsetHeight>innerHeight-100)a.style.position="static"}addEventListener("resize",fit);
-const R={organizador:["#ff2e93","Armo la noche",10,16,18,14],local:["#4fd1ff","Pongo el escenario",15,56,20,50],artista:["#b388ff","Hago sonar la noche",33,86,33,84],proveedor:["#ffcf5c","Hago que todo funcione",67,86,67,84],marca:["#ff2e93","Acompaño la noche",85,56,80,50],asistente:["#4fd1ff","Vivo la noche",90,16,82,14]};
+const R={organizador:["#ff2e93","Armo la noche",10,16,18,14],local:["#4fd1ff","Pongo el escenario",15,56,20,50],artista:["#b388ff","Hago sonar la noche",33,86,28,84],proveedor:["#ffcf5c","Hago que todo funcione",67,86,72,84],marca:["#ff2e93","Acompaño la noche",85,56,80,50],asistente:["#4fd1ff","Vivo la noche",90,16,82,14]};
+const S={organizador:"Organizo eventos",local:"Tengo un local",artista:"Soy artista o DJ",proveedor:"Doy un servicio",marca:"Tengo una marca",asistente:"Salgo de noche"};
 function sky(){const m=innerWidth<=860,P=C.map(c=>{const r=R[c.id];return [m?r[4]:r[2],m?r[5]:r[3]]});
 let bg="";for(let i=0;i<26;i++){bg+=`<span class="bg tw" style="left:${(i*37)%100}%;top:${(i*53)%100}%;animation-delay:${(i%7)*.4}s"></span>`}
-$("roles").innerHTML=bg+`<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${P.map(p=>p.join(",")).join(" ")}"/></svg><svg class="core" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#st" fill="#ff2e93"/></svg>`+C.map((c,k)=>{const r=R[c.id];return `<button type="button" class="role" data-id="${c.id}" style="--c:${r[0]};--x:${P[k][0]}%;--y:${P[k][1]}%" aria-pressed="false"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#st" fill="${r[0]}"/></svg><b>${c.tab}</b><i>${r[1]}</i></button>`}).join("");
+$("roles").innerHTML=bg+`<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${P.map(p=>p.join(",")).join(" ")}"/></svg><svg class="core" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#st" fill="#ff2e93"/></svg>`+C.map((c,k)=>{const r=R[c.id];return `<button type="button" class="role" data-id="${c.id}" style="--c:${r[0]};--x:${P[k][0]}%;--y:${P[k][1]}%" aria-pressed="false"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#st" fill="${r[0]}"/></svg><span class="lb"><b>${S[c.id]}</b><i>${r[1]}</i><em>Ver mi carta →</em></span></button>`}).join("");
 const cur=location.hash.slice(1);document.querySelectorAll(".role").forEach(t=>t.setAttribute("aria-pressed",t.dataset.id===(C.find(x=>x.id===cur)||C[0]).id))}
 sky();let skyM=innerWidth<=860;addEventListener("resize",()=>{if((innerWidth<=860)!==skyM){skyM=!skyM;sky()}});
 $("roles").addEventListener("click",e=>{const b=e.target.closest(".role");if(!b)return;show(b.dataset.id,true);$("letter").scrollIntoView({behavior:"smooth",block:"start"})});
