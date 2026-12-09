@@ -3,6 +3,7 @@
 Publica la carta de UNDER en `https://criscomgroup.com.pe/under` como un
 **servicio aparte**. No toca la tienda, el ERP ni el backend de Criscom.
 
+- `html/brilla/index.html`: propuesta para la noche (discotecas, rumba universitaria, clubes y lounges, electrónica) en `/under/brilla`. Cada sector tiene link propio: `#universitaria`, `#discoteca`, `#lounge`, `#electronica`. `/under/discotecas` redirige aquí.
 - `html/index.html`: la carta. Para actualizarla, se reemplaza este archivo; no hace falta reconstruir nada.
 - `docker-compose.yml`: contenedor `under-carta` (nginx estático) en la red `shared-gateway`.
 - En el gateway (`deploy/nginx/criscomgroup.gateway.conf`) hay un bloque `/under` que apunta a este contenedor.
