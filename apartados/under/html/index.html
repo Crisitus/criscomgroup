@@ -3,141 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cartas UNDER</title>
+<title>Cartas UNDER · Donde nacen las estrellas</title>
+<meta name="description" content="Una carta de UNDER para cada estrella de la noche de Arequipa: organizadores, locales, artistas y DJs, proveedores, marcas y asistentes. Entradas QR, puerta, caja y cuentas claras.">
+<meta name="theme-color" content="#07060c">
+<link rel="canonical" href="https://criscomgroup.com.pe/under/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="UNDER">
+<meta property="og:url" content="https://criscomgroup.com.pe/under/">
+<meta property="og:title" content="UNDER · Una carta para quien hace la noche">
+<meta property="og:description" content="Entradas QR, puerta, caja y cuentas claras para la escena de Arequipa. Elige tu carta: organizador, local, artista, proveedor, marca o asistente.">
+<meta property="og:image" content="https://criscomgroup.com.pe/under/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de UNDER con la luna U sobre el Misti y el texto: Una carta para quien hace la noche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UNDER · Una carta para quien hace la noche">
+<meta name="twitter:description" content="Entradas QR, puerta, caja y cuentas claras para la escena de Arequipa.">
+<meta name="twitter:image" content="https://criscomgroup.com.pe/under/og.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700;800&family=Instrument+Serif:ital@1&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a warm, direct letter from the founder, same night world as the UNDER landing
-   IDEA a letter written under the Arequipa night sky; each reader picks their own envelope (tab)
-   PICTURE the landing's night scene: Misti silhouette, rising U-moon, star field, as a band over the letter
-   COLOUR fixed night: ground #07060C, ink lavanda #EFEAFF, morado leads, magenta accent, celeste support
-   TYPE Unbounded (titles, figures) + Manrope (text) + Instrument Serif italic only for the lema
-   LAYOUT laptop: scene band with greeting and role picker; letter left, price panel right; CTA band; phone: stacked */
-:root{color-scheme:dark;--bg:#07060c;--bg2:#110d1e;--ink:#efeaff;--mute:#a39cc0;--line:#2a2340;--pur:#7b2ff7;--mag:#ff2e93;--cel:#4fd1ff;--soft:#cfc7ea}
+/* VOICE a warm, direct letter from the founder, same night world as the UNDER landing and the discotecas proposal
+   LAYOUT compact framed sheet (max 1000px) like the discotecas proposal: hero, gains in 2 columns with line icons, price boxes, Fundador seal, CTA with signature */
+:root{color-scheme:dark;--bg:#07060c;--bg2:#110d1e;--bg3:#1a1430;--ink:#efeaff;--mute:#a39cc0;--line:#2a2340;--lf:#3b2f63;--pur:#7b2ff7;--mag:#ff2e93;--acc:#e0137b;--cel:#4fd1ff;--soft:#cfc7ea}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
 a{color:inherit}
 p{margin:0}
-.in{max-width:1180px;margin-inline:auto}
-.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-h2{font-size:clamp(26px,3.6vw,40px);font-weight:700}
-h3{font-size:18px;font-weight:700}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.in{max-width:1000px;margin-inline:auto}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(4vw,12px,env(safe-area-inset-left,0px));padding-right:max(4vw,12px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(20px,2.8vw,28px);font-weight:700}
+h3{font-size:16px;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:700 14px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-nav .in{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap;padding-block:8px}
-nav .logo{height:24px;width:auto;display:block;flex:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-left:max(4vw,12px,env(safe-area-inset-left,0px));padding-right:max(4vw,12px,env(safe-area-inset-right,0px))}
+nav .in{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+nav .logo{height:22px;width:auto;display:block;flex:none}
 .tabs{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none;max-width:100%}
-.tab{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #3b2f63;background:transparent;color:var(--mute);font:700 14px Manrope,sans-serif;cursor:pointer}
+.tab{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--lf);background:transparent;color:var(--mute);font:700 13px Manrope,sans-serif;cursor:pointer}
 .tab:hover{color:var(--ink);border-color:var(--cel)}
 .tab[aria-selected=true]{background:var(--pur);border-color:var(--pur);color:#fff}
 .tab:focus-visible{outline:2px solid var(--cel);outline-offset:2px}
 .hero{position:relative;overflow:hidden;background:linear-gradient(#0b0820,#1a0d3a 55%,#2b0d3f)}
 .scene{position:absolute;inset:0;width:100%;height:100%}
-.hero .in{position:relative;min-height:min(60svh,500px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:48px 36px}
-.lema{font:italic 400 clamp(22px,2.6vw,30px)/1.1 "Instrument Serif",serif;color:var(--cel);margin-bottom:12px}
-.hero h1{font-size:clamp(32px,5vw,60px);font-weight:800;max-width:14ch}
-.hero .sub{margin-top:14px;font-size:18px;color:#d9d1f5;max-width:50ch}
-.para{margin-top:22px;font:600 14px Manrope,sans-serif;color:var(--mute)}
-.para b{display:block;font:700 clamp(22px,2.6vw,30px) Unbounded,sans-serif;color:var(--ink);margin-top:4px}
-.letter{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.txt{display:grid;gap:18px;max-width:64ch}
-.txt .hola{font:700 20px Unbounded,sans-serif}
-.txt p{color:var(--soft)}
-.txt p b{color:var(--ink)}
-.gains{display:grid;gap:16px;margin:6px 0 0;padding:0;list-style:none}
-.gains li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;color:var(--soft)}
-.gains li b{color:var(--ink)}
-.gains svg{width:28px;height:28px;margin-top:1px}
-.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;color:var(--soft)}
-.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px Unbounded,sans-serif;background:#24164a;color:var(--cel)}
-.idx{display:flex;flex-wrap:wrap;gap:8px}
-.idx button{background:transparent;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid #3b2f63;font:600 14px Manrope,sans-serif;text-decoration:none;color:var(--ink)}
+.hero .in{position:relative;min-height:min(46svh,380px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:32px 26px}
+.lema{font:italic 400 clamp(20px,2.2vw,24px)/1.1 "Instrument Serif",serif;color:var(--cel);margin-bottom:10px}
+.hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.05;max-width:14ch}
+.hero .sub{margin-top:12px;font-size:16px;color:#d9d1f5;max-width:52ch}
+.para{margin-top:16px;font:600 13px Manrope,sans-serif;color:var(--mute)}
+.para b{display:block;font:700 clamp(18px,2.2vw,22px) Unbounded,sans-serif;color:var(--ink);margin-top:4px}
+.wrap{padding:clamp(12px,2.5vw,28px) max(4vw,12px) clamp(20px,3vw,36px)}
+.sheet{max-width:1000px;margin:auto;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.body{padding:clamp(20px,4vw,40px);display:grid;gap:clamp(22px,3vw,32px)}
+.txt{display:grid;gap:clamp(18px,2.6vw,26px)}
+.intro{display:grid;gap:10px;max-width:68ch}
+.intro p{color:var(--soft)}
+.intro p:first-child{font-size:17px;color:var(--ink);font-weight:600}
+.txt b,.vis b{color:var(--ink)}
+.sec{font:700 clamp(20px,2.6vw,26px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em;margin-bottom:14px;scroll-margin-top:80px}
+.sub2{font:700 15px Manrope,sans-serif;color:var(--cel);margin:18px 0 10px}
+.gains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px;margin:0;padding:0;list-style:none}
+.gains li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;color:var(--soft);font-size:15px}
+.gains li b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.ic{width:34px;height:34px;border-radius:10px;background:#1c1338;display:grid;place-items:center}
+.ic svg{width:18px;height:18px;fill:none;stroke:var(--k,var(--cel));stroke-width:2;stroke-linejoin:round}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;color:var(--soft);font-size:15px}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 12px Unbounded,sans-serif;background:#24164a;color:var(--cel)}
+.idx{display:flex;flex-wrap:wrap;gap:6px}
+.idx button{background:var(--bg2);cursor:pointer;min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--lf);font:600 13px Manrope,sans-serif;color:var(--ink)}
 .idx button:hover{border-color:var(--cel)}
-.st{font-size:22px;margin-top:18px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:80px}
-.sec{font:700 14px Manrope,sans-serif;color:var(--cel);margin-top:10px}
-aside{position:sticky;top:84px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px)}
-aside h3{font-size:20px}
-aside .lead{color:var(--mute);margin-top:6px;font-size:15px}
-.fees{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
-.fee{background:var(--bg);padding:16px 18px}
-.fee b{display:block;font:800 clamp(24px,2.6vw,32px)/1.15 Unbounded,sans-serif;white-space:nowrap}
-.fee span{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:4px}
+aside{display:block}
+.price{display:grid;gap:14px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12px 22px;align-items:start}
+.main .fees{margin-top:0}
+.main>.notes{grid-column:1/-1;margin-top:0}
+.side{columns:2;column-gap:14px}.side>.box{break-inside:avoid;margin-bottom:14px}.side>.box:last-child{margin-bottom:0}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px}
+.box h3{font-size:15px}
+.lead{color:var(--soft);font-size:15px}
+.fees{display:grid;gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.fee{display:grid;grid-template-columns:7.8em minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);padding:10px 14px}
+.fee b{font:800 20px/1.15 Unbounded,sans-serif;white-space:nowrap}
+.fee b small{display:block;font:700 12px Manrope,sans-serif;color:var(--cel);margin-top:2px}
+.fee span{color:var(--soft);font-size:14px;line-height:1.35}
 .fee.free b{color:var(--cel)}
-.fee b small{display:block;font:700 13px Manrope,sans-serif;color:var(--cel);margin-top:2px}
-.fees.one{grid-template-columns:minmax(0,1fr)}
-.fees.one .fee{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:18px}
-.fees.one .fee b{min-width:4.2em}
-.fees.one .fee span{margin-top:0}
 .fee.hot b{color:var(--mag)}
-.notes{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
-.notes li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px}
-.notes li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cel);margin-top:8px}
+.notes{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:var(--soft)}
+.notes li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:8px}
+.notes li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cel);margin-top:8px}
 .notes b{color:var(--ink)}
-.fp{margin-top:22px;border:1px solid #3b2f63;border-radius:16px;padding:18px;background:#160f2c}
-.fpt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font:700 16px Unbounded,sans-serif}
-.fpt b{font-size:28px;color:var(--cel)}
-.fp .notes{margin-top:12px}
-.up{font:italic 400 26px/1.15 "Instrument Serif",serif;color:var(--cel)}
-.gt{font:700 16px Unbounded,sans-serif;margin-top:18px}
-.grp{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-.grp .gt{margin-top:0}
-.grp .notes{margin-top:10px}
-.comm{margin-top:16px;padding-top:14px;border-top:1px solid #3b2f63;font-size:15px;color:var(--soft);font-style:italic}
-.cta{background:linear-gradient(120deg,#3a128a,#7b2ff7 50%,#ff2e93)}
-.cta .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
-.cta h2{max-width:20ch}
-.cta .ask{margin-top:12px;color:#f3edff;max-width:52ch}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.side .box .notes:first-of-type{margin-top:8px}
+.comm{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);font-style:italic}
+.gt{font:700 15px Unbounded,sans-serif;margin-bottom:2px}
+.fund{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border:1.5px solid var(--mag);border-radius:22px;padding:18px 20px;background:radial-gradient(120% 140% at 0 0,rgba(255,46,147,.18),transparent 60%),#120c22}
+.seal{width:84px;height:84px}
+.fund h3{font-size:clamp(17px,2.2vw,20px)}
+.fund p{color:var(--soft);margin-top:6px;font-size:15px}
+.fund .ps{font-size:13px;color:var(--mute)}
+.fund .cupos{display:inline-block;margin-bottom:8px;font:700 12px Manrope,sans-serif;color:#fff;background:var(--acc);border-radius:999px;padding:4px 12px}
+.vis{border-top:1px solid var(--line);padding-top:clamp(18px,2.6vw,26px);display:grid;gap:8px;max-width:72ch}
+.vis p{color:var(--soft);font-size:15px}
+.up{font:italic 400 22px/1.15 "Instrument Serif",serif;color:var(--cel)}
+.cta{background:linear-gradient(120deg,#3a128a,#7b2ff7 50%,#ff2e93);padding:clamp(20px,3.5vw,32px) clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center}
+.cta h2{font-size:clamp(20px,2.8vw,28px)}
+.cta .ask{margin-top:8px;color:#f3edff;font-size:15px;max-width:52ch}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .btn.wh{background:#fff;color:#2a0d5e}
 .btn.gh{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
-.sig{background:rgba(7,6,12,.55);border-radius:20px;padding:22px 24px}
-.sig .name{font:italic 400 40px/1 "Instrument Serif",serif;color:#fff}
-.sig .role{font-weight:700;margin-top:6px}
-.sig p{color:#e8e0ff;font-size:15px;overflow-wrap:anywhere}
-.sig .lm{margin-top:12px;font:italic 400 20px "Instrument Serif",serif;color:var(--cel)}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-@media(max-width:860px){.letter{grid-template-columns:minmax(0,1fr)}aside{position:static}.cta .in{grid-template-columns:minmax(0,1fr)}.tabs{margin-left:0;width:100%;flex-wrap:wrap;overflow:visible}.tab{min-height:34px;padding:0 12px;font-size:13px}}
-.who{padding-top:clamp(30px,5vw,56px);padding-bottom:4px}
-.who .k{font:400 italic 20px "Instrument Serif",serif;color:var(--cel)}
-.who h2{font:700 clamp(22px,3.4vw,32px)/1.15 Unbounded,sans-serif;margin:4px 0 18px}
+.sig{background:rgba(7,6,12,.55);border-radius:18px;padding:16px 18px}
+.sig .name{font:italic 400 32px/1 "Instrument Serif",serif;color:#fff}
+.sig .role{font-weight:700;margin-top:4px;font-size:14px}
+.sig p{color:#e8e0ff;font-size:14px;overflow-wrap:anywhere;margin-top:4px}
+.sig .lm{margin-top:10px;font:italic 400 18px "Instrument Serif",serif;color:var(--cel)}
+.foot{padding:12px clamp(20px,4vw,40px);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.fee{grid-template-columns:5.4em minmax(0,1fr)}.fee b{font-size:18px}.side{columns:1}.main,.gains,.steps,.cta{grid-template-columns:minmax(0,1fr)}.fund{grid-template-columns:minmax(0,1fr)}.seal{width:64px;height:64px}.tabs{margin-left:0;width:100%;flex-wrap:wrap;overflow:visible}.tab{min-height:36px;padding:0 11px;font-size:12.5px}}
+.who{padding-top:clamp(22px,3.5vw,40px);padding-bottom:0}
+.who .k{font:400 italic 18px "Instrument Serif",serif;color:var(--cel)}
+.who h2{font:700 clamp(20px,2.6vw,26px)/1.15 Unbounded,sans-serif;margin:4px 0 10px}
 .sky{position:relative;aspect-ratio:16/7;max-width:1000px;margin:6px auto 0;border-radius:28px;background:radial-gradient(60% 70% at 50% 45%,#1d1040,transparent 70%)}
 .sky .ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .sky .ln polyline{fill:none;stroke:url(#gU);stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round;opacity:.75;vector-effect:non-scaling-stroke}
 .sky .core{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:clamp(30px,5vw,54px);height:clamp(30px,5vw,54px);filter:drop-shadow(0 0 14px #ff2e93)}
 .sky .bg{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5}
 .sky .role{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-22px);display:flex;flex-direction:column;align-items:center;gap:2px;width:clamp(104px,17vw,170px);padding:0;border:0;background:none;color:var(--ink);cursor:pointer;font:inherit;text-align:center}
-.sky .role svg{width:44px;height:44px;filter:drop-shadow(0 0 10px var(--c));transition:transform .25s}
+.sky .role svg{width:38px;height:38px;filter:drop-shadow(0 0 10px var(--c));transition:transform .25s}
 .sky .role .lb{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:6px;padding:8px 12px 9px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--bg2) 88%,transparent);transition:border-color .2s,background .2s,box-shadow .2s}
 .sky .role:hover .lb,.sky .role:focus-visible .lb{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--bg2))}
 .sky .role[aria-pressed=true] .lb{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 8px 28px -10px var(--c)}
 .sky .role em{font:800 11px Manrope,sans-serif;font-style:normal;color:var(--c);letter-spacing:.02em}
-.sky .role b{font:700 clamp(12px,1.4vw,15px)/1.2 Unbounded,sans-serif}
-.sky .role i{font:400 italic clamp(14px,1.5vw,17px)/1.1 "Instrument Serif",serif;color:var(--mute)}
+.sky .role b{font:700 clamp(11.5px,1.2vw,13.5px)/1.2 Unbounded,sans-serif}
+.sky .role i{font:400 italic clamp(13px,1.3vw,15px)/1.1 "Instrument Serif",serif;color:var(--mute)}
 .sky .role:hover svg,.sky .role[aria-pressed=true] svg{transform:scale(1.35) rotate(45deg)}
 .sky .role[aria-pressed=true] b{color:var(--c)}
 .sky .role[aria-pressed=true] svg{filter:drop-shadow(0 0 16px var(--c)) drop-shadow(0 0 4px #fff)}
 .sky .role:focus-visible{outline:2px solid var(--cel);outline-offset:6px;border-radius:12px}
-.who .hint{text-align:center;color:var(--mute);font-size:14px;margin-top:clamp(70px,8vw,100px)}
+.who .hint{text-align:center;color:var(--mute);font-size:13px;margin-top:clamp(64px,7vw,90px)}
 @media(max-width:860px){.sky{aspect-ratio:1/1.05}.sky .role{width:120px}.sky .role svg{width:30px;height:30px}.sky .role i{display:none}.sky .role .lb{padding:7px 9px}.sky .role{transform:translate(-50%,-17px)}}
-.promo{position:relative;margin-bottom:22px;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,#7b2ff7 35%,transparent),color-mix(in srgb,#ff2e93 30%,transparent));border:1px solid #ff2e93;box-shadow:0 10px 40px -14px #ff2e93}
-.promo .pt{display:inline-block;font:800 11px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#ff2e93;color:#fff;padding:4px 10px;border-radius:999px}
-.promo .ph{font:700 19px/1.2 Unbounded,sans-serif;margin:10px 0 6px}
-.promo p{font-size:14.5px}
-.promo .ps{color:var(--soft);font-size:12.5px;margin-top:8px}
-.fold{border-top:1px solid var(--line);margin-top:18px}
-.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 6px;scroll-margin-top:80px}
+.fold{border-top:1px solid var(--line)}.fold+.fold{margin-top:0}.fold[open]{padding-bottom:16px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px;scroll-margin-top:80px}
 .fold>summary::-webkit-details-marker{display:none}
-.fold>summary h3{font-size:22px}
-.fold>summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid #3b2f63;color:var(--cel);font:700 18px Manrope,sans-serif}
+.fold>summary h3{font-size:clamp(16px,2vw,19px)}
+.fold>summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid #3b2f63;color:var(--cel);font:700 16px Manrope,sans-serif}
 .fold[open]>summary::after{content:"–"}
-.fold>p.peek{color:var(--mute);font-size:14.5px;padding-bottom:8px}
+.fold>p.peek{color:var(--mute);font-size:14px;padding-bottom:12px}
 .fold[open]>p.peek{display:none}
 @media(prefers-reduced-motion:no-preference){.tw{animation:tw 3.2s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}#letter{animation:fade .35s ease}@keyframes fade{from{opacity:.2;transform:translateY(6px)}}}
+/* Accesibilidad y compartir */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cel);outline-offset:3px}
+.btn:focus-visible{outline-offset:4px}
+#letter:focus{outline:none}
+.salto{position:absolute;left:12px;top:-60px;z-index:50;background:#fff;color:#2a0d5e;padding:10px 16px;border-radius:10px;font:700 15px Manrope,sans-serif}
+.salto:focus{top:12px}
+.btn.comp{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--cel)}
+.btn.comp svg{width:18px;height:18px}
+.aviso-comp{min-height:1.4em;margin:10px 0 0;color:var(--cel);font-weight:700;font-size:15px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -147,6 +172,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <path id="st" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z"/>
 </defs></svg>
 
+<a class="salto" href="#letter">Saltar a la carta</a>
 <nav><div class="in">
   <a href="#organizador" aria-label="UNDER"><svg class="logo" viewBox="-4 -4 486 112" role="img" aria-label="UNDER"><use href="#logo"/></svg></a>
   <div class="tabs" id="tabs" role="tablist" aria-label="Elige tu carta"></div>
@@ -185,35 +211,37 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="hint">Elige la opción que eres tú y se abre tu carta.</p>
 </div></section>
 
-<main id="letter" style="scroll-margin-top:70px">
-  <section class="band"><div class="in letter">
+<main id="letter" class="wrap" style="scroll-margin-top:60px" role="tabpanel" tabindex="-1"><div class="sheet">
+  <div class="body">
     <div class="txt" id="txt"></div>
     <aside id="aside" style="scroll-margin-top:80px" aria-label="Cómo se cobra"></aside>
-  </div></section>
-  <section class="band cta"><div class="in">
+    <div id="fund"></div>
+    <div class="vis" id="vis"></div>
+  </div>
+  <section class="cta">
     <div>
       <h2 id="ctaH"></h2>
       <p class="ask" id="ctaP"></p>
       <div class="acts">
         <a class="btn wh" id="wa" href="https://wa.me/51904589554">Escríbeme por WhatsApp</a>
         <a class="btn gh" href="mailto:ventas@criscomgroup.com.pe">ventas@criscomgroup.com.pe</a>
+        <button class="btn comp" type="button" id="comp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span id="compT">Compartir esta carta</span></button>
       </div>
+      <p class="aviso-comp" id="compA" role="status" aria-live="polite"></p>
     </div>
     <div class="sig">
       <p class="name">Crisitus</p>
       <p class="role">Fundador de UNDER</p>
       <p>WhatsApp +51 904 589 554</p>
-      <p>ventas@criscomgroup.com.pe</p>
-      <p>Arequipa, Perú</p>
+      <p>ventas@criscomgroup.com.pe · Arequipa, Perú</p>
       <p class="lm">Donde nacen las estrellas.</p>
     </div>
-  </div></section>
-</main>
-
-<footer class="band"><div class="in">
-  <svg viewBox="-4 -4 486 112" style="height:22px;width:auto" role="img" aria-label="UNDER"><use href="#logo"/></svg>
-  <p>Empezamos en Arequipa. Pronto en todo el Perú. Precios en soles, vigentes a diciembre de 2026.</p>
-</div></footer>
+  </section>
+  <div class="foot">
+    <svg viewBox="-4 -4 486 112" style="height:18px;width:auto" role="img" aria-label="UNDER"><use href="#logo"/></svg>
+    <p>Empezamos en Arequipa. Pronto en todo el Perú. Precios en soles, vigentes a diciembre de 2026.</p>
+  </div>
+</div></main>
 
 <script>
 {
@@ -290,24 +318,37 @@ const C=[
  vis:"<b>Existimos para ayudar a brillar a la escena, y la escena eres tú.</b> UNDER nace abajo, en la escena chica, para que organizadores, artistas, locales y proveedores lleguen lejos. Cada entrada que compras por UNDER les llega directo y les ayuda a hacer la próxima noche todavía mejor. Cuando un evento sale bien, tú la pasas mejor, los artistas crecen y la escena se mueve. Datos claros, cuentas claras, eventos claros. Es un proyecto por y para la comunidad: empezamos en Arequipa y crecemos juntos, ciudad por ciudad.",
  ctaH:"Elige tu próxima noche",ctaP:"Entra a la agenda de UNDER. ¿Haces eventos o conoces a alguien que los hace? Escríbeme.",wa:"Hola, quiero saber más de UNDER"}
 ];
-const ic=c=>`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#24164a"/><use href="#st" transform="translate(14 14) scale(.75)" fill="${c}"/></svg>`;
+const ic=c=>`<span class="ic" style="--k:${c}"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z"/></svg></span>`;
+const SEAL=`<svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1a0f33" stroke="url(#gU)" stroke-width="4"/><circle cx="50" cy="50" r="37" fill="none" stroke="#3b2f63" stroke-dasharray="2 4"/><path d="M30 34H38V52A12 9 0 0 0 62 52V34H70V53A20 19 0 0 1 30 53Z" fill="url(#gU)"/><path d="M50 36C50.6 40 51.6 41 55 42 51.6 43 50.6 44 50 48 49.4 44 48.4 43 45 42 48.4 41 49.4 40 50 36Z" fill="#ff2e93"/><text x="50" y="80" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="9" fill="#efeaff">FUNDADOR</text></svg>`;
+const ul=n=>`<ul class="notes">${n.map(x=>`<li><span>${x}</span></li>`).join("")}</ul>`;
 const $=id=>document.getElementById(id);
 const tabs=$("tabs");
-tabs.innerHTML=C.map(c=>`<button class="tab" role="tab" type="button" id="t-${c.id}" data-id="${c.id}" aria-selected="false">${c.tab}</button>`).join("");
+tabs.innerHTML=C.map(c=>`<button class="tab" role="tab" type="button" id="t-${c.id}" data-id="${c.id}" aria-selected="false" aria-controls="letter" tabindex="-1">${c.tab}</button>`).join("");
+let actual=null;
+/* Medición propia sin cookies: un HEAD a /under/m (sin cuerpo) que nginx deja en su log de acceso.
+   Sin servicios externos, sin identificadores y respetando "No rastrear".
+   Contar: docker logs under-carta 2>&1 | grep -o 'HEAD /m?[^ ]*' | sort | uniq -c | sort -rn */
+const medir=(e,d)=>{try{if(navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return;fetch("m?e="+encodeURIComponent(e)+"&d="+encodeURIComponent(d),{method:"HEAD",keepalive:true,cache:"no-store",credentials:"omit"}).catch(()=>{})}catch(_){}};
 function show(id,push){
   const c=C.find(x=>x.id===id)||C[0];
-  tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.id===c.id));
+  tabs.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.id===c.id;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1});
+  $("letter").setAttribute("aria-labelledby","t-"+c.id);
+  actual=c;$("compT").textContent="Compartir esta carta";$("compA").textContent="";
   document.querySelectorAll(".role").forEach(t=>t.setAttribute("aria-pressed",t.dataset.id===c.id));
   $("para").innerHTML=`Carta para<b>${c.para}</b>`;
-  $("txt").innerHTML=`<p>${c.hook}</p><p>${c.que}</p>${c.secs?`<div class="idx">${c.secs.map((x,k)=>`<button type="button" data-to="s${k}">${x.t.split(":")[0]}</button>`).join("")}<button type="button" data-to="aside">Cuánto cuesta</button></div>${c.secs.map((x,k)=>`<details class="fold" id="s${k}"${k?"":" open"}><summary><h3>${x.t}</h3></summary><p class="peek">${x.items.map(g=>g[0].replace(/\.$/,"")).join(" · ")}</p><ul class="gains">${x.items.map((g,i)=>`<li>${ic(["#ff2e93","#4fd1ff","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul>${x.steps?`<p class="sec">${x.steps.t}</p><ol class="steps">${x.steps.items.map(s=>`<li>${s}</li>`).join("")}</ol>`:""}</details>`).join("")}`:""}${c.gains.length?`<p class="sec">Lo que ganas</p><ul class="gains">${c.gains.map((g,i)=>`<li>${ic(["#ff2e93","#4fd1ff","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul>`:""}${c.why?`<p class="sec">Por qué conviene vender con UNDER</p><ul class="gains">${c.why.map((g,i)=>`<li>${ic(["#4fd1ff","#ff2e93","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul>`:""}${c.net?`<p class="sec">${c.net.t}</p><ul class="gains">${c.net.items.map((g,i)=>`<li>${ic(["#4fd1ff","#ff2e93","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul>`:""}${c.steps?`<p class="sec">${c.steps.t}</p><ol class="steps">${c.steps.items.map(s=>`<li>${s}</li>`).join("")}</ol>`:""}${c.extra?`<p class="sec">${c.extra.t}</p><ul class="gains">${c.extra.items.map((g,i)=>`<li>${ic(["#efeaff","#ff2e93","#4fd1ff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul>`:""}<p class="sec">Nuestra visión</p><p>${c.vis||`<b>Existimos para ayudarlos a brillar.</b> UNDER nace abajo, en la escena chica, para que organizadores y artistas lleguen lejos. Cuando un evento sale bien, los artistas crecen, el local se llena, los proveedores trabajan y todos ganamos. Por eso cobramos poco y solo cuando las cosas funcionan: datos claros, cuentas claras, eventos claros. Es un proyecto por y para la comunidad: empezamos en Arequipa y crecemos juntos, ciudad por ciudad.`}</p><p class="up">UNDER: de abajo hasta las estrellas.</p>`;
-  $("aside").innerHTML=`${c.promo?`<div class="promo"><span class="pt">${c.promo[0]}</span><p class="ph">${c.promo[1]}</p><p>${c.promo[2]}</p><p class="ps">${c.promo[3]}</p></div>`:""}<h3>Cómo se cobra, sin letra chica</h3>${c.paidT?`<p class="gt">${c.paidT}</p>`:""}<p class="lead">${c.lead}</p><div class="fees${c.fees.length%2?" one":""}">${c.fees.map(f=>`<div class="fee ${f[2]||""}"><b>${f[0]}${f[3]?`<small>${f[3]}</small>`:""}</b><span>${f[1]}</span></div>`).join("")}</div>${c.free?`<div class="fp"><p class="fpt">Eventos gratis (free pass)</p><ul class="notes">${c.free.map(n=>`<li><span>${n}</span></li>`).join("")}</ul>${c.comm?`<p class="comm">${c.comm}</p>`:""}</div>`:""}${(c.groups||[]).map(g=>`<div class="grp"><p class="gt">${g.t}</p><ul class="notes">${g.items.map(n=>`<li><span>${n}</span></li>`).join("")}</ul></div>`).join("")}${c.notes.length?`<ul class="notes">${c.notes.map(n=>`<li><span>${n}</span></li>`).join("")}</ul>`:""}`;
+  $("txt").innerHTML=`<div class="intro"><p>${c.hook}</p><p>${c.que}</p></div>${c.secs?`<div><h2 class="sec">Todo lo que hace UNDER por ti</h2><div class="idx">${c.secs.map((x,k)=>`<button type="button" data-to="s${k}">${x.t.split(":")[0]}</button>`).join("")}<button type="button" data-to="aside">Cuánto cuesta</button></div>${c.secs.map((x,k)=>`<details class="fold" id="s${k}"${k?"":" open"}><summary><h3>${x.t}</h3></summary><p class="peek">${x.items.map(g=>g[0].replace(/\.$/,"")).join(" · ")}</p><ul class="gains">${x.items.map((g,i)=>`<li>${ic(["#ff2e93","#4fd1ff","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul>${x.steps?`<p class="sub2">${x.steps.t}</p><ol class="steps">${x.steps.items.map(s=>`<li>${s}</li>`).join("")}</ol>`:""}</details>`).join("")}</div>`:""}${c.gains.length?`<div><h2 class="sec">Lo que ganas</h2><ul class="gains">${c.gains.map((g,i)=>`<li>${ic(["#ff2e93","#4fd1ff","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul></div>`:""}${c.why?`<div><h2 class="sec">Por qué conviene vender con UNDER</h2><ul class="gains">${c.why.map((g,i)=>`<li>${ic(["#4fd1ff","#ff2e93","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul></div>`:""}${c.net?`<div><h2 class="sec">${c.net.t}</h2><ul class="gains">${c.net.items.map((g,i)=>`<li>${ic(["#4fd1ff","#ff2e93","#efeaff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul></div>`:""}${c.steps?`<div><h2 class="sec">${c.steps.t}</h2><ol class="steps">${c.steps.items.map(s=>`<li>${s}</li>`).join("")}</ol></div>`:""}${c.extra?`<div><h2 class="sec">${c.extra.t}</h2><ul class="gains">${c.extra.items.map((g,i)=>`<li>${ic(["#efeaff","#ff2e93","#4fd1ff"][i%3])}<p><b>${g[0]}</b> ${g[1]}</p></li>`).join("")}</ul></div>`:""}`;
+  $("vis").innerHTML=`<h2 class="sec" style="margin:0">Nuestra visión</h2><p>${c.vis||`<b>Existimos para ayudarlos a brillar.</b> UNDER nace abajo, en la escena chica, para que organizadores y artistas lleguen lejos. Cuando un evento sale bien, los artistas crecen, el local se llena, los proveedores trabajan y todos ganamos. Por eso cobramos poco y solo cuando las cosas funcionan: datos claros, cuentas claras, eventos claros. Es un proyecto por y para la comunidad: empezamos en Arequipa y crecemos juntos, ciudad por ciudad.`}</p><p class="up">UNDER: de abajo hasta las estrellas.</p>`;
+  const side=[c.free?`<div class="box"><p class="gt">Eventos gratis (free pass)</p>${ul(c.free)}${c.comm?`<p class="comm">${c.comm}</p>`:""}</div>`:"",...(c.groups||[]).map(g=>`<div class="box"><p class="gt">${g.t}</p>${ul(g.items)}</div>`)].join("");
+  $("aside").innerHTML=`<h2 class="sec">Cómo se cobra, sin letra chica</h2><div class="price"><div class="box main"><div>${c.paidT?`<p class="gt">${c.paidT}</p>`:""}<p class="lead">${c.lead}</p></div><div class="fees">${c.fees.map(f=>`<div class="fee ${f[2]||""}"><b>${f[0]}${f[3]?`<small>${f[3]}</small>`:""}</b><span>${f[1]}</span></div>`).join("")}</div>${c.notes.length?ul(c.notes):""}</div>${side?`<div class="side">${side}</div>`:""}</div>`;
+  $("fund").innerHTML=c.promo?`<div class="fund">${SEAL}<div><span class="cupos">${c.promo[0]}</span><h3>${c.promo[1]}</h3><p>${c.promo[2]}</p><p class="ps">${c.promo[3]}</p></div></div>`:"";
+  $("fund").hidden=!c.promo;
   $("ctaH").textContent=c.ctaH;$("ctaP").textContent=c.ctaP;
   $("wa").href="https://wa.me/51904589554?text="+encodeURIComponent(c.wa);
   const m=$("letter");m.style.animation="none";void m.offsetWidth;m.style.animation="";
   if(push&&location.hash!=="#"+c.id)history.replaceState(null,"","#"+c.id);
   fit();
 }
-function fit(){const a=$("aside");a.style.position="";if(innerWidth>860&&a.offsetHeight>innerHeight-100)a.style.position="static"}addEventListener("resize",fit);
+function fit(){}
 const R={organizador:["#ff2e93","Armo la noche",10,16,18,14],local:["#4fd1ff","Pongo el escenario",15,56,20,50],artista:["#b388ff","Hago sonar la noche",33,86,28,84],proveedor:["#ffcf5c","Hago que todo funcione",67,86,72,84],marca:["#ff2e93","Acompaño la noche",85,56,80,50],asistente:["#4fd1ff","Vivo la noche",90,16,82,14]};
 const S={organizador:"Organizo eventos",local:"Tengo un local",artista:"Soy artista o DJ",proveedor:"Doy un servicio",marca:"Tengo una marca",asistente:"Salgo de noche"};
 function sky(){const m=innerWidth<=860,P=C.map(c=>{const r=R[c.id];return [m?r[4]:r[2],m?r[5]:r[3]]});
@@ -315,12 +356,19 @@ let bg="";for(let i=0;i<26;i++){bg+=`<span class="bg tw" style="left:${(i*37)%10
 $("roles").innerHTML=bg+`<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${P.map(p=>p.join(",")).join(" ")}"/></svg><svg class="core" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#st" fill="#ff2e93"/></svg>`+C.map((c,k)=>{const r=R[c.id];return `<button type="button" class="role" data-id="${c.id}" style="--c:${r[0]};--x:${P[k][0]}%;--y:${P[k][1]}%" aria-pressed="false"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#st" fill="${r[0]}"/></svg><span class="lb"><b>${S[c.id]}</b><i>${r[1]}</i><em>Ver mi carta →</em></span></button>`}).join("");
 const cur=location.hash.slice(1);document.querySelectorAll(".role").forEach(t=>t.setAttribute("aria-pressed",t.dataset.id===(C.find(x=>x.id===cur)||C[0]).id))}
 sky();let skyM=innerWidth<=860;addEventListener("resize",()=>{if((innerWidth<=860)!==skyM){skyM=!skyM;sky()}});
-$("roles").addEventListener("click",e=>{const b=e.target.closest(".role");if(!b)return;show(b.dataset.id,true);$("letter").scrollIntoView({behavior:"smooth",block:"start"})});
-tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;show(b.dataset.id,true);b.scrollIntoView({block:"nearest",inline:"nearest"})});
-tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=C.findIndex(c=>$("t-"+c.id).getAttribute("aria-selected")==="true");const n=C[(i+(e.key==="ArrowRight"?1:C.length-1))%C.length];show(n.id,true);$("t-"+n.id).focus()});
+$("roles").addEventListener("click",e=>{const b=e.target.closest(".role");if(!b)return;show(b.dataset.id,true);medir("rol",b.dataset.id);$("letter").scrollIntoView({behavior:"smooth",block:"start"})});
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;show(b.dataset.id,true);medir("pestana",b.dataset.id);b.scrollIntoView({block:"nearest",inline:"nearest"})});
+tabs.addEventListener("keydown",e=>{const k=e.key;if(!["ArrowRight","ArrowLeft","Home","End"].includes(k))return;e.preventDefault();const i=C.findIndex(c=>$("t-"+c.id).getAttribute("aria-selected")==="true");const n=k==="Home"?C[0]:k==="End"?C[C.length-1]:C[(i+(k==="ArrowRight"?1:C.length-1))%C.length];show(n.id,true);medir("pestana",n.id);$("t-"+n.id).focus()});
+$("comp").addEventListener("click",async()=>{const c=actual||C[0],url=location.origin+location.pathname+"#"+c.id,t="UNDER · Carta para "+c.para;medir("compartir",c.id);
+  if(navigator.share){try{await navigator.share({title:t,text:"Mira esta carta de UNDER: "+c.para+".",url});return}catch(err){if(err&&err.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(url)}catch(_){const x=document.createElement("textarea");x.value=url;x.setAttribute("readonly","");x.style.position="absolute";x.style.left="-9999px";document.body.appendChild(x);x.select();document.execCommand("copy");x.remove()}
+  $("compT").textContent="Enlace copiado";$("compA").textContent="Copiamos el enlace de esta carta: "+url});
+$("wa").addEventListener("click",()=>medir("whatsapp",(actual||C[0]).id));
+document.querySelector('a[href^="mailto:"]').addEventListener("click",()=>medir("correo",(actual||C[0]).id));
+$("txt").addEventListener("toggle",e=>{if(e.target.open)medir("seccion",(actual||C[0]).id+"-"+e.target.id)},true);
 $("txt").addEventListener("click",e=>{const b=e.target.closest("[data-to]");if(!b)return;const d=$(b.dataset.to);if(d.tagName==="DETAILS")d.open=true;d.scrollIntoView({behavior:"smooth"})});
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
-show(location.hash.slice(1));
+show(location.hash.slice(1));medir("visita",(actual||C[0]).id);
 let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;let h="";
 for(let i=0;i<120;i++){const x=rnd()*1440,y=rnd()*380,r=rnd()*1.6+.3;h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="${rnd()<.15?"#4fd1ff":"#efeaff"}" opacity="${(.35+rnd()*.6).toFixed(2)}"${i%9===0?` class="tw" style="animation-delay:${(rnd()*3).toFixed(1)}s"`:""}/>`}
 [[180,80,1.4,"#4fd1ff"],[640,50,1,"#ff2e93"],[1340,120,1.2,"#efeaff"],[820,170,.8,"#4fd1ff"]].forEach(([x,y,k,c])=>h+=`<use href="#st" transform="translate(${x} ${y}) scale(${k})" fill="${c}"/>`);
