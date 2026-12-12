@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Keep this first-paint check in sync with the profile IDs in C.
+if (/^#(organizador|local|artista|proveedor|marca|asistente)$/.test(location.hash)) {
+  document.documentElement.classList.add("has-profile");
+}
+</script>
 <title>Cartas UNDAKI</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,6 +109,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media(max-width:860px){.letter{grid-template-columns:minmax(0,1fr)}aside{position:static}.cta .in{grid-template-columns:minmax(0,1fr)}.tabs{margin-left:0;width:100%;flex-wrap:wrap;overflow:visible}.tab{min-height:34px;padding:0 12px;font-size:13px}}
 .who{padding-top:clamp(30px,5vw,56px);padding-bottom:4px}
+.has-profile #who{display:none}
+#all-cards{margin-bottom:18px;padding:0;border:0;background:none;color:var(--cel);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+#all-cards:focus-visible,#who h2:focus{outline:2px solid var(--cel);outline-offset:4px}
 .who .k{font:400 italic 20px "Instrument Serif",serif;color:var(--cel)}
 .who h2{font:700 clamp(22px,3.4vw,32px)/1.15 Unbounded,sans-serif;margin:4px 0 18px}
 .sky{position:relative;aspect-ratio:16/7;max-width:1000px;margin:6px auto 0;border-radius:28px;background:radial-gradient(60% 70% at 50% 45%,#1d1040,transparent 70%)}
@@ -180,15 +189,18 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section class="band who" id="who"><div class="in">
   <p class="k">Cada noche necesita muchas estrellas</p>
-  <h2>¿Quién eres en la noche?</h2>
+  <h2 id="who-title" tabindex="-1">¿Quién eres en la noche?</h2>
   <div class="sky" id="roles"></div>
   <p class="hint">Elige la opción que eres tú y se abre tu carta.</p>
 </div></section>
 
 <main id="letter" style="scroll-margin-top:70px">
-  <section class="band"><div class="in letter">
-    <div class="txt" id="txt"></div>
-    <aside id="aside" style="scroll-margin-top:80px" aria-label="Cómo se cobra"></aside>
+  <section class="band"><div class="in">
+    <button type="button" id="all-cards" hidden>¿No eres tú? Ver todas las cartas</button>
+    <div class="letter">
+      <div class="txt" id="txt"></div>
+      <aside id="aside" style="scroll-margin-top:80px" aria-label="Cómo se cobra"></aside>
+    </div>
   </div></section>
   <section class="band cta"><div class="in">
     <div>
@@ -293,9 +305,14 @@ const C=[
 const ic=c=>`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#24164a"/><use href="#st" transform="translate(14 14) scale(.75)" fill="${c}"/></svg>`;
 const $=id=>document.getElementById(id);
 const tabs=$("tabs");
+const allCards=$("all-cards");
 tabs.innerHTML=C.map(c=>`<button class="tab" role="tab" type="button" id="t-${c.id}" data-id="${c.id}" aria-selected="false">${c.tab}</button>`).join("");
 function show(id,push){
-  const c=C.find(x=>x.id===id)||C[0];
+  const profile=C.find(x=>x.id===id);
+  const c=profile||C[0];
+  $("who").hidden=Boolean(profile);
+  document.documentElement.classList.toggle("has-profile",Boolean(profile));
+  allCards.hidden=!profile;
   tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.id===c.id));
   document.querySelectorAll(".role").forEach(t=>t.setAttribute("aria-pressed",t.dataset.id===c.id));
   $("para").innerHTML=`Carta para<b>${c.para}</b>`;
@@ -315,12 +332,18 @@ let bg="";for(let i=0;i<26;i++){bg+=`<span class="bg tw" style="left:${(i*37)%10
 $("roles").innerHTML=bg+`<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${P.map(p=>p.join(",")).join(" ")}"/></svg><svg class="core" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#st" fill="#ff2e93"/></svg>`+C.map((c,k)=>{const r=R[c.id];return `<button type="button" class="role" data-id="${c.id}" style="--c:${r[0]};--x:${P[k][0]}%;--y:${P[k][1]}%" aria-pressed="false"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#st" fill="${r[0]}"/></svg><span class="lb"><b>${S[c.id]}</b><i>${r[1]}</i><em>Ver mi carta →</em></span></button>`}).join("");
 const cur=location.hash.slice(1);document.querySelectorAll(".role").forEach(t=>t.setAttribute("aria-pressed",t.dataset.id===(C.find(x=>x.id===cur)||C[0]).id))}
 sky();let skyM=innerWidth<=860;addEventListener("resize",()=>{if((innerWidth<=860)!==skyM){skyM=!skyM;sky()}});
-$("roles").addEventListener("click",e=>{const b=e.target.closest(".role");if(!b)return;show(b.dataset.id,true);$("letter").scrollIntoView({behavior:"smooth",block:"start"})});
+$("roles").addEventListener("click",e=>{const b=e.target.closest(".role");if(!b)return;show(b.dataset.id,true);allCards.focus({preventScroll:true});$("letter").scrollIntoView({behavior:"smooth",block:"start"})});
 tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;show(b.dataset.id,true);b.scrollIntoView({block:"nearest",inline:"nearest"})});
 tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=C.findIndex(c=>$("t-"+c.id).getAttribute("aria-selected")==="true");const n=C[(i+(e.key==="ArrowRight"?1:C.length-1))%C.length];show(n.id,true);$("t-"+n.id).focus()});
 $("txt").addEventListener("click",e=>{const b=e.target.closest("[data-to]");if(!b)return;const d=$(b.dataset.to);if(d.tagName==="DETAILS")d.open=true;d.scrollIntoView({behavior:"smooth"})});
-window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
-show(location.hash.slice(1));
+function showFromHash(){show(location.hash.slice(1))}
+allCards.addEventListener("click",()=>{
+  history.pushState(null,"",location.pathname+location.search);
+  showFromHash();
+  $("who-title").focus();
+});
+window.addEventListener("hashchange",showFromHash);
+showFromHash();
 let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;let h="";
 for(let i=0;i<120;i++){const x=rnd()*1440,y=rnd()*380,r=rnd()*1.6+.3;h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="${rnd()<.15?"#4fd1ff":"#efeaff"}" opacity="${(.35+rnd()*.6).toFixed(2)}"${i%9===0?` class="tw" style="animation-delay:${(rnd()*3).toFixed(1)}s"`:""}/>`}
 [[180,80,1.4,"#4fd1ff"],[640,50,1,"#ff2e93"],[1340,120,1.2,"#efeaff"],[820,170,.8,"#4fd1ff"]].forEach(([x,y,k,c])=>h+=`<use href="#st" transform="translate(${x} ${y}) scale(${k})" fill="${c}"/>`);
