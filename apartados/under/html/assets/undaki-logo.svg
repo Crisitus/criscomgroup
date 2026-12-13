@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 486 112">
+  <title>UNDAKI</title>
+  <defs>
+    <linearGradient id="u" x2="1" y2="1">
+      <stop stop-color="#4fd1ff"/>
+      <stop offset=".5" stop-color="#7b2ff7"/>
+      <stop offset="1" stop-color="#ff2e93"/>
+    </linearGradient>
+    <mask id="luna" maskUnits="userSpaceOnUse" x="447" y="0" width="31" height="31">
+      <circle cx="462" cy="15" r="14" fill="#fff"/>
+      <circle cx="469" cy="9" r="11" fill="#000"/>
+    </mask>
+  </defs>
+  <g transform="translate(2 25)">
+    <path d="M0 0h17v36a23 16 0 0 0 46 0V0h17v38a40 38 0 0 1-80 0z" fill="url(#u)"/>
+    <path d="M40 12q2 9 10 10-8 2-10 10-2-8-10-10 8-1 10-10Z" fill="#ff2e93"/>
+  </g>
+  <g fill="#efeaff" fill-rule="evenodd">
+    <path d="M97 25h21l42 49V25h21v75h-21l-42-49v49H97Z"/>
+    <path d="M193 25h37c27 0 44 14 44 37.5S257 100 230 100h-37Zm21 18v39h16c14 0 23-7 23-19.5S244 43 230 43Z"/>
+    <path d="M310 25h24l36 75h-23l-6-14h-38l-6 14h-23Zm12 18-12 27h24Z"/>
+    <path d="M376 25h21v30l31-30h27l-35 33 37 42h-27l-24-28-9 9v19h-21Z"/>
+    <path d="M462 25h19v75h-19Z"/>
+  </g>
+  <path d="M447 0h31v31h-31z" fill="#4fd1ff" mask="url(#luna)"/>
+</svg>
