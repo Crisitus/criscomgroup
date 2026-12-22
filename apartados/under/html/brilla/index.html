@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>UNDER para la noche</title>
+<title>UNDAKI para la noche</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 /* VOICE a one-page sales sheet a founder hands to a club owner: close, concrete, no jargon
    IDEA the door of the club at night: the phone at the door IS the product, under the Arequipa sky
    PICTURE a phone at the door showing the live head count ring and the list with Yape checked, VIP, DNI
-   COLOUR UNDER night: ground #07060C, lavanda ink, morado leads, magenta accent, celeste support
+   COLOUR UNDAKI night: ground #07060C, lavanda ink, morado leads, magenta accent, celeste support
    TYPE Unbounded (titles, figures) + Manrope (text) + Instrument Serif italic only for the lema
    LAYOUT tabs per type of club; sheet: hero text + phone, Yape block, 6 gains, prices, Fundador, contact */
 :root{color-scheme:dark;--bg:#07060c;--bg2:#110d1e;--ink:#efeaff;--mute:#a39cc0;--line:#2a2340;--pur:#7b2ff7;--mag:#ff2e93;--cel:#4fd1ff;--soft:#cfc7ea}
@@ -135,7 +135,7 @@ nav .t{font:700 14px Manrope,sans-serif;color:var(--mute)}
 <div class="wrap"><section class="pick"><h2>¿Para quién es la propuesta?</h2><div class="cards" id="cards"></div></section><article class="sheet" id="sheet" aria-live="polite"></article></div>
 <script>
 {
-const LOGO=`<svg class="logo" role="img" aria-label="UNDER" xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 540.5 170"><defs><linearGradient id="gU" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd1ff"/><stop offset=".5" stop-color="#7b2ff7"/><stop offset="1" stop-color="#ff2e93"/></linearGradient></defs><g transform="translate(0 27) scale(1.0000 1.0000)"><path d="M0 0H17V36A23 16 0 0 0 63 36V0H80V38A40 38 0 0 1 0 38Z" fill="url(#gU)"/><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" transform="translate(40 22) scale(1)" fill="#ff2e93"/></g><path d="M166.0 83.4 159.3 84.8V25.0H181.9V100.0H152.7L112.4 40.199999999999996L119.0 38.8V100.0H96.5V25.0H126.6ZM231.4 25.0Q244.9 25.0 255.05 29.65Q265.20000000000005 34.3 270.85 42.699999999999996Q276.5 51.099999999999994 276.5 62.5Q276.5 73.8 270.85 82.25Q265.20000000000005 90.7 255.05 95.35Q244.9 100.0 231.4 100.0H192.8V25.0ZM215.9 89.9 205.20000000000002 79.3H233.20000000000002Q239.3 79.3 243.75 77.25Q248.20000000000002 75.2 250.60000000000002 71.4Q253.0 67.6 253.0 62.5Q253.0 57.3 250.60000000000002 53.55Q248.20000000000002 49.8 243.75 47.75Q239.3 45.699999999999996 233.20000000000002 45.699999999999996H205.20000000000002L215.9 35.099999999999994ZM349.90000000000003 54.3V70.7H294.20000000000005V54.3ZM310.1 62.5 305.40000000000003 91.5 296.3 81.4H353.40000000000003V100.0H282.3L287.90000000000003 62.5L282.3 25.0H352.90000000000003V43.599999999999994H296.3L305.40000000000003 33.5ZM378.80000000000007 57.4H405.00000000000006Q409.40000000000003 57.4 411.85 55.4Q414.30000000000007 53.4 414.30000000000007 49.599999999999994Q414.30000000000007 45.8 411.85 43.8Q409.40000000000003 41.8 405.00000000000006 41.8H375.50000000000006L386.00000000000006 31.0V100.0H362.70000000000005V25.0H408.50000000000006Q417.20000000000005 25.0 423.80000000000007 28.1Q430.40000000000003 31.200000000000003 434.1 36.7Q437.80000000000007 42.199999999999996 437.80000000000007 49.599999999999994Q437.80000000000007 56.8 434.1 62.35Q430.40000000000003 67.9 423.80000000000007 70.95Q417.20000000000005 74.0 408.50000000000006 74.0H378.80000000000007ZM388.80000000000007 64.9H414.70000000000005L440.50000000000006 100.0H413.80000000000007Z" fill="#efeaff"/><mask id="m1" maskUnits="userSpaceOnUse" x="446.50000000000006" y="0" width="30" height="30"><rect x="446.50000000000006" y="0" width="30" height="30" fill="#fff"/><circle cx="468.25" cy="9.75" r="11.25" fill="#000"/></mask><circle cx="461.50" cy="15.00" r="13.50" fill="#4fd1ff" mask="url(#m1)"/></svg>`;
+const LOGO=`<svg class="logo" role="img" aria-label="UNDAKI" xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 540.5 170"><defs><linearGradient id="gU" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd1ff"/><stop offset=".5" stop-color="#7b2ff7"/><stop offset="1" stop-color="#ff2e93"/></linearGradient></defs><g transform="translate(0 27) scale(1.0000 1.0000)"><path d="M0 0H17V36A23 16 0 0 0 63 36V0H80V38A40 38 0 0 1 0 38Z" fill="url(#gU)"/><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" transform="translate(40 22) scale(1)" fill="#ff2e93"/></g><path d="M166.0 83.3601318359375 159.32001953125 84.84011840820312V25.0H181.87987060546874V100.0H152.68005981445313L112.39987182617188 40.23988037109375L119.05985107421876 38.759893798828124V100.0H96.5V25.0H126.57980346679688ZM231.41992797851566 25.0Q244.93991699218753 25.0 255.06990966796877 29.66000061035156Q265.19990234375 34.32000122070312 270.83989868164065 42.73000183105468Q276.4798950195313 51.140002441406246 276.4798950195313 62.5Q276.4798950195313 73.77999877929688 270.83989868164065 82.22999877929688Q265.19990234375 90.67999877929688 255.06990966796877 95.33999938964844Q244.93991699218753 100.0 231.41992797851566 100.0H192.8V25.0ZM215.91984863281252 89.88008422851563 205.1799011230469 79.28013916015625H233.19991455078127Q239.31995239257816 79.28013916015625 243.76998291015627 77.23012084960938Q248.2200134277344 75.1801025390625 250.61003112792972 71.41007080078126Q253.00004882812505 67.6400390625 253.00004882812505 62.5Q253.00004882812505 57.2599609375 250.61003112792972 53.53992919921875Q248.2200134277344 49.8198974609375 243.76998291015627 47.76987915039062Q239.31995239257816 45.71986083984375 233.19991455078127 45.71986083984375H205.1799011230469L215.91984863281252 35.11991577148437ZM300.6399047851563 86.47994384765624V67.90006103515626H351.99992065429694V86.47994384765624ZM342.1598022460938 25.0 375.6798400878907 100.0H350.8600036621094L323.5999206542969 35.119921875H329.89990234375006L302.63981933593755 100.0H277.8199829101563L311.34002075195315 25.0ZM380.1 100.0V25.0H403.21984863281256V81.70010986328126L397.2198791503907 76.800146484375L437.1000366210938 25.0H461.5598815917969L401.17985839843755 100.0ZM416.03999633789067 64.8599609375 433.0998779296875 51.12003173828125 462.57988281250005 100.0H436.2000549316407ZM466.3 25.0H489.57984619140626V100.0H466.3Z" fill="#efeaff"/><mask id="m1" maskUnits="userSpaceOnUse" x="495.48" y="0" width="30" height="30"><rect x="495.48" y="0" width="30" height="30" fill="#fff"/><circle cx="517.23" cy="9.75" r="11.25" fill="#000"/></mask><circle cx="510.48" cy="15.00" r="13.50" fill="#4fd1ff" mask="url(#m1)"/></svg>`;
 const I={
 qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>',
 lst:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
@@ -162,7 +162,7 @@ rep:['chart','Reporte al cierre','Hora pico, cuántos por promotor, cuántos VIP
 fechas:['cal','Alquila tus noches libres','Publicas gratis tus fechas libres y los promotores de Arequipa te encuentran y te reservan con todo por escrito.'],
 fases:['tix','Preventa por fases','Preventa 1, preventa 2 y puerta, cada una con su precio y su cupo. Tú decides cuándo abrir la siguiente.'],
 linkdj:['ppl','Un link para cada DJ','Sabes cuánta gente jala cada artista y armas tu próximo line up con números, no con likes.'],
-prov:['cal','Local y proveedores en un solo lugar','Encuentras local, sonido, luces y seguridad en UNDER, reservas con todo por escrito y ves sus reseñas.'],
+prov:['cal','Local y proveedores en un solo lugar','Encuentras local, sonido, luces y seguridad en UNDAKI, reservas con todo por escrito y ves sus reseñas.'],
 cort:['gift','Cortesías con control','Cada cortesía tiene dueño y límite. Sabes quién la dio, a quién y si de verdad vino.']
 };
 const V={
@@ -173,7 +173,7 @@ universitaria:{tab:'Rumba universitaria',ico:'ppl',line:'Promotores, lista y cov
  rows:[['Valeria Q.','DNI ••• 4821 · Yape','t-ok','Pagado'],['Diego M.','Lista de Bruno','t-li','Lista'],['Fernanda R.','DNI ••• 1093','t-vip','VIP']],
  g:['lista','prom','aforo','insp','off','rep'],
  ex:'Por ejemplo: abras 2 noches a la semana o 6, con 150 o 280 personas, tu plan cuesta lo mismo.',
- cta:'¿Probamos una noche sin costo?',ask:'Paso por tu local, dejamos lista la puerta y vemos juntos tu primera noche con UNDER.'},
+ cta:'¿Probamos una noche sin costo?',ask:'Paso por tu local, dejamos lista la puerta y vemos juntos tu primera noche con UNDAKI.'},
 discoteca:{tab:'Discotecas',ico:'chart',line:'Varias puertas, VIP y mucho aforo.',chip:'Discotecas',per:'noche',
  h1:'Puerta rápida, aforo a la vista, cuentas claras.',
  sub:'Varias puertas escaneando a la vez, VIP separado de la general y cuánta gente hay adentro, en vivo en tu celular.',
@@ -189,14 +189,14 @@ lounge:{tab:'Clubes y lounges',ico:'star',line:'Lista de invitados, anfitriones 
  rows:[['Camila T.','Invitada de Paola','t-vip','VIP'],['Martín A.','Cortesía de la casa','t-li','Cortesía'],['Sofía L.','DNI ••• 7302 · Yape','t-ok','Pagado']],
  g:['vip','cort','lista','aforo','insp','rep'],
  ex:'Por ejemplo: abras pocas noches o casi todas, tu lista y tus cortesías no te cuestan más por persona.',
- cta:'¿Lo probamos en tu próxima noche?',ask:'Paso por tu local, armamos tu lista de invitados en UNDER y recibimos juntos a tu gente.'},
+ cta:'¿Lo probamos en tu próxima noche?',ask:'Paso por tu local, armamos tu lista de invitados en UNDAKI y recibimos juntos a tu gente.'},
 electronica:{tab:'Electrónica',ico:'wave',line:'Line up, preventa por fases y puerta en QR.',chip:'organizadores de electrónica',per:'evento',
  h1:'Tu line up vende. Ahora sabes quién vendió.',
  sub:'Preventa por fases, un link para cada DJ y la puerta en QR aunque el local no tenga señal. Cobras con Yape como siempre.',
  ph:{t:'Puerta del evento',h:'Sáb · 02:10',n:486,cap:600},
  rows:[['Mateo V.','Preventa 1 · Yape','t-ok','Pagado'],['Ariana G.','Vino por el link de DJ Nox','t-li','Link DJ'],['Joaquín P.','Preventa 2 · tarjeta','t-ok','Pagado']],
  g:['fases','linkdj','off','aforo','prov','rep'],
- ex:'Por ejemplo: hagas una fecha al mes o varias, el plan cuesta lo mismo y tus preventas no pagan comisión a UNDER.',
+ ex:'Por ejemplo: hagas una fecha al mes o varias, el plan cuesta lo mismo y tus preventas no pagan comisión a UNDAKI.',
  cta:'¿Lo probamos en tu próxima fecha?',ask:'Armamos juntos tu preventa, los links de tus DJs y la puerta de tu próximo evento.'}
 };
 const keys=Object.keys(V);
@@ -210,31 +210,31 @@ document.getElementById('sheet').innerHTML=`
 <header class="hero">${stars()}
 <div class="top">${LOGO}<span class="chip">Propuesta para ${v.chip.charAt(0).toLowerCase()==v.chip.charAt(0)?v.chip:v.chip.toLowerCase()}</span></div>
 <div class="hrow"><div><p class="lema">Donde nacen las estrellas</p><h1>${v.h1}</h1><p class="sub">${v.sub}</p></div>
-<div class="phone" aria-label="Así se ve la puerta en UNDER (ejemplo)"><div class="ph-h"><span>${v.ph.t}</span><span>${v.ph.h}</span></div>
+<div class="phone" aria-label="Así se ve la puerta en UNDAKI (ejemplo)"><div class="ph-h"><span>${v.ph.t}</span><span>${v.ph.h}</span></div>
 ${ring(v.ph.n,v.ph.cap)}<div class="warn">Te acercas a tu aforo: ${v.ph.n} de ${v.ph.cap}</div>
 <div class="lst">${v.rows.map(r=>`<div class="row"><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="tag ${r[2]}">${r[3]}</span></div>`).join('')}</div></div></div>
 </header>
 <div class="body">
 <section class="yape"><h2>Sigue cobrando con Yape.</h2>
 <p class="lead">No te pedimos que cambies cómo te pagan tus clientes. Elige cómo quieres trabajar, ${v.per=='noche'?'noche a noche':'evento por evento'}:</p>
-<div class="two"><div class="opt"><h3>Yape dentro de UNDER</h3><p>Tu cliente paga con Yape o tarjeta en tu link de UNDER (pasarela Culqi) y recibe su QR al toque. El pago se confirma solo y te depositamos a tu cuenta.</p></div>
-<div class="opt"><h3>Tu Yape de siempre</h3><p>Sigues cobrando a tu número. Registras nombre y DNI del cliente en UNDER y le llega su QR. UNDER solo controla la puerta.</p></div></div>
+<div class="two"><div class="opt"><h3>Yape dentro de UNDAKI</h3><p>Tu cliente paga con Yape o tarjeta en tu link de UNDAKI (pasarela Culqi) y recibe su QR al toque. El pago se confirma solo y te depositamos a tu cuenta.</p></div>
+<div class="opt"><h3>Tu Yape de siempre</h3><p>Sigues cobrando a tu número. Registras nombre y DNI del cliente en UNDAKI y le llega su QR. UNDAKI solo controla la puerta.</p></div></div>
 <p class="no">Se acabaron <span>las capturas falsas</span>, <span>las listas en papel</span> y <span>los reclamos en la puerta</span>.</p></section>
 <section><h2 class="sec" style="margin-bottom:16px">Lo que tienes en cada ${v.per}</h2>
 <ul class="gains">${v.g.map(id=>{const g=G[id];return `<li><span class="ic"><svg viewBox="0 0 24 24">${I[g[0]]}</svg></span><div><b>${g[1]}</b>${g[2]}</div></li>`}).join('')}</ul></section>
 <section class="price"><div class="ph2"><h2 class="sec">Un precio fijo al mes. Sin comisión por entrada.</h2>
 <p class="lead2">Pagas lo mismo con el local lleno o a medias. Queremos crecer contigo, no cobrarte por cada persona.</p></div>
 <div class="tiers">${TIERS.map((t,i)=>`<div class="tier${i==0?' hot':''}"><span class="tl">${t[0]} por ${v.per}</span><b>${t[1]}<small>al mes</small></b><span class="yr">o <b>${t[2]}</b> al año <em>2 meses gratis</em></span><span>${t[3]}</span></div>`).join('')}</div>
-<div class="pnotes"><p><b>Plan anual:</b> pagas 10 meses y usas 12. Ahorras S/400, S/700 o S/1000 según tu plan.</p><p><b>Incluye:</b> entradas y listas ilimitadas, VIP, cortesías, staff, aforo en vivo y reportes. Puedes cambiar de plan si tu local crece.</p><p class="ex2">${v.ex}</p><p class="fine">Si tus clientes pagan dentro de UNDER (Yape o tarjeta), la comisión de la pasarela Culqi va aparte. Con tu Yape de siempre no hay comisión.</p></div>
+<div class="pnotes"><p><b>Plan anual:</b> pagas 10 meses y usas 12. Ahorras S/400, S/700 o S/1000 según tu plan.</p><p><b>Incluye:</b> entradas y listas ilimitadas, VIP, cortesías, staff, aforo en vivo y reportes. Puedes cambiar de plan si tu local crece.</p><p class="ex2">${v.ex}</p><p class="fine">Si tus clientes pagan dentro de UNDAKI (Yape o tarjeta), la comisión de la pasarela Culqi va aparte. Con tu Yape de siempre no hay comisión.</p></div>
 </section>
 <section class="fund">${seal}<div><h3>Prueba ${v.per=='noche'?'tu primera noche':'tu primer evento'} gratis</h3>
-<p>Los 10 primeros que se sumen antes de marzo de 2027 tienen ${v.per=='noche'?'su primera noche':'su primer evento'} 100% gratis (hasta 300 personas) y el sello Fundador UNDER en su perfil. Sin compromiso: si no te convence, no sigues.</p>
+<p>Los 10 primeros que se sumen antes de marzo de 2027 tienen ${v.per=='noche'?'su primera noche':'su primer evento'} 100% gratis (hasta 300 personas) y el sello Fundador UNDAKI en su perfil. Sin compromiso: si no te convence, no sigues.</p>
 <span class="cupos">Solo 10 cupos</span></div></section>
 </div>
 <section class="cta"><div><h2>${v.cta}</h2>
 <p class="ask">${v.ask} Datos claros, cuentas claras, eventos claros.</p></div>
-<div class="sig"><div class="name">Crisitus</div><div class="role">Fundador de UNDER</div><p>WhatsApp <span class="num">904 589 554</span></p><p>ventas@criscomgroup.com.pe</p></div></section>
-<div class="foot"><span>UNDER · Arequipa</span><span>De abajo hasta las estrellas</span></div>`;
+<div class="sig"><div class="name">Crisitus</div><div class="role">Fundador de UNDAKI</div><p>WhatsApp <span class="num">904 589 554</span></p><p>ventas@criscomgroup.com.pe</p></div></section>
+<div class="foot"><span>UNDAKI · Arequipa</span><span>De abajo hasta las estrellas</span></div>`;
 for(const b of document.querySelectorAll('.card'))b.setAttribute('aria-pressed',b.dataset.k===k)}
 document.getElementById('cards').innerHTML=keys.map(k=>`<button class="card" data-k="${k}" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24">${I[V[k].ico]}</svg></span><b>${V[k].tab}</b><span>${V[k].line}</span></button>`).join('');
 document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;history.replaceState(null,'','#'+b.dataset.k);render(b.dataset.k);document.getElementById('sheet').scrollIntoView({behavior:'smooth',block:'start'})});
